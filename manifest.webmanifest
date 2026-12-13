@@ -1,7 +1,7 @@
 {
   "name": "Workout Library",
   "short_name": "Workout",
-  "description": "Personal exercise library and training log",
+  "description": "Workout planner, exercise library and training log",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
