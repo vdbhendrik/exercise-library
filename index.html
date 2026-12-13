@@ -812,14 +812,14 @@
     --text:#111111;
     --text-dim:#45443F;
     --text-faint:#6F6D64;
-    --accent:#A8432B;
-    --accent-soft:rgba(168,67,43,0.10);
-    --accent-line:rgba(168,67,43,0.55);
+    --accent:#81776A;
+    --accent-soft:rgba(129,119,106,0.10);
+    --accent-line:rgba(129,119,106,0.55);
     --library:#2F5568;
     --library-soft:rgba(47,85,104,0.10);
     --mobility:#46663F;
     --mobility-soft:rgba(70,102,63,0.10);
-    --focus:#A8432B;
+    --focus:#81776A;
     --radius:6px;
     --serif:'Instrument Serif','Times New Roman',serif;
     --cond:'Barlow Condensed','Arial Narrow',sans-serif;
@@ -919,69 +919,158 @@
     .results-meta{margin-left:auto; margin-right:auto; width:calc(100% - 40px);}
     footer{max-width:1080px; margin-left:auto; margin-right:auto;}
   }
+
+  /* ---------- App shell (tabs, views) ---------- */
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+  body.timer-on{padding-bottom:calc(160px + env(safe-area-inset-bottom));}
+  .topbar{background:#0F0F0F; color:#F4F3EC; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; position:sticky; top:0; z-index:50;}
+  .brand{font-family:var(--cond); font-weight:800; font-size:26px; letter-spacing:0.01em; line-height:1; text-transform:uppercase;}
+  .ctx-chip{font-family:var(--cond); font-weight:700; font-size:15px; text-transform:uppercase; letter-spacing:0.05em; color:#F4F3EC; background:transparent; border:1px solid #6A685F; border-radius:6px; padding:7px 10px 6px; cursor:pointer; white-space:nowrap;}
+  #app{max-width:780px; margin:0 auto; padding:20px 18px 40px;}
+  #tabbar{position:fixed; left:0; right:0; bottom:0; z-index:800; display:flex; gap:4px; background:var(--bg); border-top:1px solid #111; padding:6px 6px calc(6px + env(safe-area-inset-bottom));}
+  #tabbar button{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:none; border:none; border-radius:8px; padding:6px 2px 4px; font-family:var(--cond); font-weight:700; text-transform:uppercase; letter-spacing:0.05em; font-size:12.5px; color:var(--text-dim); cursor:pointer; min-height:50px; -webkit-tap-highlight-color:transparent;}
+  #tabbar .ti svg{width:24px; height:24px; display:block;}
+  #tabbar button.on{background:#111; color:#F4F3EC;}
+  #restTimer{bottom:calc(66px + env(safe-area-inset-bottom));}
+  @media (min-width:900px){
+    body{padding-left:210px; padding-bottom:0;}
+    body.timer-on{padding-bottom:110px;}
+    #tabbar{top:0; bottom:auto; right:auto; width:210px; height:100%; flex-direction:column; justify-content:flex-start; gap:4px; border-top:none; border-right:1px solid #111; padding:84px 12px 12px;}
+    #tabbar button{flex:none; flex-direction:row; justify-content:flex-start; gap:12px; font-size:17px; padding:12px; min-height:0;}
+    #restTimer{left:210px; bottom:0;}
+    #app{padding-top:28px;}
+  }
+  .view-head{margin:0 0 14px;}
+  .kicker{font-family:var(--cond); font-weight:700; font-size:15px; letter-spacing:0.09em; text-transform:uppercase; color:var(--text-dim);}
+  .view-title{font-family:var(--serif); font-weight:400; font-size:clamp(36px,9vw,48px); line-height:1; margin:4px 0 6px; color:var(--text);}
+  .lede{font-family:'Inter',sans-serif; font-size:15.5px; line-height:1.5; color:var(--text-dim); margin:8px 0;}
+  .lede.sm{font-size:14px; margin:4px 0;}
+  .sec-title{font-family:var(--cond); font-weight:700; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text); margin:22px 0 8px; display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
+  .sec-title span{font-weight:600; color:var(--text-faint); letter-spacing:0.04em; font-size:14px;}
+  .sec-title.big{font-family:var(--serif); font-weight:400; font-size:34px; letter-spacing:0; text-transform:none; margin:10px 0 4px;}
+  .sec-title.big span{font-family:var(--cond); font-size:17px;}
+  .btn{font-family:var(--cond); font-weight:700; text-transform:uppercase; letter-spacing:0.05em; font-size:18px; color:#F4F3EC; background:#111; border:1px solid #111; border-radius:6px; padding:13px 18px 12px; cursor:pointer; min-height:48px; text-align:center;}
+  .btn:disabled{opacity:0.35; cursor:default;}
+  .btn.ghost{background:transparent; color:#111;}
+  .btn.wide{display:block; width:100%; margin-top:16px;}
+  .btn-stack{display:flex; flex-direction:column; gap:10px; margin-top:16px;}
+  .btn-row{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;}
+  .linkbtn{background:none; border:none; font:inherit; color:inherit; text-decoration:underline; cursor:pointer; padding:0;}
+  .backlink{background:none; border:none; font-family:var(--cond); font-weight:700; font-size:16px; letter-spacing:0.05em; text-transform:uppercase; color:var(--text); cursor:pointer; padding:6px 0; margin-bottom:6px;}
+  .note-bar{font-family:'Inter',sans-serif; font-size:14px; color:#7A4A12; background:rgba(168,118,58,0.12); border:1px solid rgba(122,74,18,0.35); border-radius:6px; padding:10px 12px; margin:10px 0;}
+  .note-bar.ok{color:#2F4F2B; background:rgba(70,102,63,0.12); border-color:rgba(70,102,63,0.4);}
+  .flash{display:block; font-family:var(--cond); font-size:16px; color:var(--mobility); min-height:20px; margin-top:8px;}
+  .foot{font-family:var(--serif); font-size:20px; color:var(--text-dim); border-top:1px solid #111; margin-top:30px; padding-top:14px;}
+  .results-line{font-family:var(--cond); font-weight:600; font-size:15px; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-dim); margin:12px 0 0;}
+  .lib-search{max-width:none; background:var(--surface); border:1px solid #111; margin:6px 0 14px;}
+  .lib-search input{color:var(--text);}
+  .lib-search input::placeholder{color:var(--text-faint);}
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;}
+  @media (min-width:700px){ .tiles{grid-template-columns:repeat(3,1fr);} }
+  .tile{display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; background:var(--surface); border:1px solid #111; border-radius:8px; padding:14px 14px 12px; cursor:pointer; min-height:92px; font-family:inherit; color:var(--text);}
+  .tile:active{background:var(--surface-2);}
+  .tile-name{font-family:var(--serif); font-size:26px; line-height:1.05;}
+  .tile-count{font-family:var(--cond); font-weight:700; font-size:17px; color:var(--accent); letter-spacing:0.04em; margin-top:auto;}
+  .tile-sub{font-family:'Inter',sans-serif; font-size:12px; color:var(--text-dim); line-height:1.3;}
+  .lib-seg{margin-top:4px;}
+  .seg .chip.small, .chip.small{font-size:14px; padding:5px 9px 4px; flex:none;}
+  .day-chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .tpl-list{display:flex; flex-direction:column; gap:10px;}
+  .tpl{display:flex; flex-direction:column; gap:4px; align-items:flex-start; text-align:left; background:transparent; border:1px solid #111; border-radius:8px; padding:14px; cursor:pointer; font-family:inherit; color:var(--text);}
+  .tpl b{font-family:var(--serif); font-weight:400; font-size:25px; line-height:1.05;}
+  .tpl span{font-family:'Inter',sans-serif; font-size:14px; color:var(--text-dim); line-height:1.4;}
+  .tpl small{font-family:var(--cond); font-weight:600; font-size:14px; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-faint);}
+  .tpl.on{background:#111; color:#F4F3EC;}
+  .tpl.on span, .tpl.on small{color:#D9D6C8;}
+  .week{border-top:1px solid #111;}
+  .week-row{display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--border-soft); padding:6px 0;}
+  .week-row.today{background:rgba(129,119,106,0.07);}
+  .week-main{flex:1; display:flex; align-items:center; gap:14px; background:none; border:none; text-align:left; padding:10px 4px; cursor:pointer; font-family:inherit; color:var(--text); min-width:0;}
+  .wd{font-family:var(--cond); font-weight:800; font-size:20px; width:42px; letter-spacing:0.03em; text-transform:uppercase;}
+  .wtext{display:flex; flex-direction:column; min-width:0;}
+  .wtext b{font-family:var(--serif); font-weight:400; font-size:23px; line-height:1.1;}
+  .wtext b.rest{color:var(--text-faint);}
+  .wtext small{font-family:'Inter',sans-serif; font-size:12.5px; color:var(--text-dim);}
+  .sess-list{display:flex; flex-direction:column; gap:8px;}
+  .sess-card{display:flex; justify-content:space-between; align-items:center; gap:10px; text-align:left; background:var(--surface); border:1px solid var(--border-soft); border-radius:8px; padding:12px 14px; cursor:pointer; font-family:inherit; color:var(--text);}
+  .sess-card b{display:block; font-family:var(--serif); font-weight:400; font-size:22px;}
+  .sess-card small{display:block; font-family:'Inter',sans-serif; font-size:12.5px; color:var(--text-dim);}
+  .sess-card .go{font-family:var(--cond); font-weight:700; font-size:15px; letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap;}
+  .name-input{width:100%; font-family:var(--serif); font-size:36px; line-height:1.05; background:transparent; border:none; border-bottom:1px solid #111; color:var(--text); padding:4px 0; border-radius:0;}
+  .edit-list{border-top:1px solid #111; margin-top:10px;}
+  .edit-row{display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border-soft); padding:10px 0;}
+  .edit-main{min-width:0;}
+  .edit-main b{display:block; font-family:var(--serif); font-weight:400; font-size:21px; line-height:1.15;}
+  .edit-main small{font-family:var(--cond); font-weight:600; font-size:15px; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-dim);}
+  .edit-btns{display:flex; gap:6px; flex:none;}
+  .mini{font-family:var(--cond); font-weight:700; font-size:17px; min-width:40px; min-height:40px; background:transparent; color:#111; border:1px solid #111; border-radius:6px; cursor:pointer; padding:0 8px;}
+  .mini:disabled{opacity:0.25; cursor:default;}
+  .mini.danger{color:var(--accent); border-color:var(--accent);}
+  .chk{flex:none; width:40px; height:40px; border-radius:50%; border:1.5px solid #111; background:transparent; color:transparent; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; margin-right:10px;}
+  .chk svg{width:22px; height:22px;}
+  .chk.on{background:#111; color:#F4F3EC;}
+  .card.is-done .card-name{text-decoration:line-through; text-decoration-thickness:1px; color:var(--text-faint);}
+  .card-top{align-items:center; justify-content:flex-start;}
+  .progress{display:flex; align-items:center; gap:12px; margin:6px 0 14px;}
+  .progress .bar{flex:1; height:6px; background:var(--border-soft); border-radius:3px; overflow:hidden;}
+  .progress .bar i{display:block; height:100%; background:#111;}
+  .progress span{font-family:var(--cond); font-weight:700; font-size:16px; letter-spacing:0.04em; text-transform:uppercase;}
+  .mob-block{margin-top:24px; border-top:1px solid #111;}
+  .mob-row{display:flex; align-items:center; gap:6px; padding:10px 0; border-bottom:1px solid var(--border-soft);}
+  .mob-text{flex:1; min-width:0;}
+  .mob-name{font-family:var(--serif); font-size:21px; line-height:1.15;}
+  .mob-sub{font-family:var(--cond); font-weight:600; font-size:15px; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-dim);}
+  .mob-row.on .mob-name{text-decoration:line-through; color:var(--text-faint);}
+  .add-plan{margin-top:14px; width:100%; font-family:var(--cond); font-weight:700; font-size:16px; text-transform:uppercase; letter-spacing:0.05em; background:transparent; color:#111; border:1px dashed #111; border-radius:6px; padding:11px; cursor:pointer;}
+  .sheet.tall{max-height:85vh; display:flex; flex-direction:column;}
+  .pick-search{width:100%; font-family:'Inter',sans-serif; font-size:16px; padding:11px 12px; border:1px solid #111; border-radius:6px; background:var(--bg); color:var(--text); margin:8px 0;}
+  .pick-list{overflow-y:auto; flex:1; min-height:120px; -webkit-overflow-scrolling:touch;}
+  .pick-item{display:flex; flex-direction:column; align-items:flex-start; width:100%; text-align:left; background:none; border:none; border-bottom:1px solid var(--border-soft); padding:10px 4px; cursor:pointer; font-family:inherit; color:var(--text);}
+  .pick-item b{font-family:var(--serif); font-weight:400; font-size:20px;}
+  .pick-item small{font-family:var(--cond); font-weight:600; font-size:14px; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-dim);}
+  .pick-item.added small{color:var(--mobility);}
+  .sheet{background:var(--bg); color:var(--text);}
+  .sheet-option{font-family:var(--cond); font-weight:700; font-size:19px; text-transform:uppercase; letter-spacing:0.04em; color:var(--text); background:transparent; border:1px solid #111; border-radius:6px; padding:12px; cursor:pointer;}
+  .sheet-title{font-family:var(--serif); font-size:24px; text-transform:none; letter-spacing:0;}
+  mark{background:rgba(129,119,106,0.2); color:inherit;}
+
+  .next-hint{font-family:'Inter',sans-serif; font-size:13.5px; color:var(--text-dim); margin-top:8px; width:100%;}
+  .next-hint b{color:var(--text);}
+  .log-row{flex-wrap:wrap;}
+  .main-tag{color:var(--accent);}
+  .mini.star{color:var(--text-faint); border-color:var(--border-soft); font-size:18px;}
+  .mini.star.on{color:#F4F3EC; background:#111; border-color:#111;}
+  .rot-card{border:1px solid #111; border-radius:8px; padding:14px; margin:6px 0 18px; background:var(--surface);}
+  .rot-card h3{font-family:var(--serif); font-weight:400; font-size:25px; margin:0 0 6px;}
+  .rot-card p{font-family:'Inter',sans-serif; font-size:14px; line-height:1.45; color:var(--text-dim); margin:0 0 8px;}
+  .rot-row{display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--border-soft); padding:10px 0;}
+  .rot-row small{display:block; font-family:var(--cond); font-weight:600; font-size:13px; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-faint);}
+  .rot-row b{display:block; font-family:var(--serif); font-weight:400; font-size:19px; color:var(--text-dim); text-decoration:line-through;}
+  .rot-row span{font-family:var(--serif); font-size:21px; color:var(--text);}
+
+  .wide-tile{width:100%; margin:0 0 6px; min-height:0;}
+  .wk-bars{display:flex; gap:6px; align-items:flex-end; height:110px; border-bottom:1px solid #111; padding-bottom:2px;}
+  .wk{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:3px;}
+  .wk-bar{flex:1; width:100%; display:flex; align-items:flex-end;}
+  .wk-bar i{display:block; width:100%; background:var(--accent); min-height:2px; border-radius:2px 2px 0 0;}
+  .wk b{font-family:var(--cond); font-weight:700; font-size:15px;}
+  .wk-axis{display:flex; justify-content:space-between; font-family:var(--cond); font-weight:600; font-size:13px; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-faint); margin-top:4px;}
+  .prog-row{border-bottom:1px solid var(--border-soft);}
+  .prog-main{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; background:none; border:none; padding:12px 0; cursor:pointer; text-align:left; font-family:inherit; color:var(--text);}
+  .prog-text b{display:block; font-family:var(--serif); font-weight:400; font-size:21px; line-height:1.15;}
+  .prog-text small{font-family:'Inter',sans-serif; font-size:12.5px; color:var(--text-dim);}
+  .prog-one{font-family:var(--cond); font-size:14px; text-transform:uppercase; color:var(--text-faint);}
+  .prog-detail{padding:0 0 14px;}
+  .prog-table{width:100%; border-collapse:collapse; margin-top:8px; font-family:'Inter',sans-serif; font-size:13.5px;}
+  .prog-table th{font-family:var(--cond); font-weight:700; font-size:13px; letter-spacing:0.05em; text-transform:uppercase; text-align:left; color:var(--text-dim); padding:4px 0;}
+  .prog-table td{padding:5px 0; border-top:1px solid var(--border-soft);}
 </style>
 </head>
 <body>
-
-<header class="hero">
-  <div class="hero-inner">
-    <h1>Workout Library</h1>
-    <p class="tagline">Know the lift. Do it <em>properly</em>.</p>
-    <div class="searchbar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input id="searchInput" type="text" placeholder="Search exercises, cues, muscles…" autocomplete="off">
-      <button class="clear-btn" id="clearBtn">Clear</button>
-    </div>
-  </div>
-</header>
-
-<div class="workout-builder">
-  <button class="wb-toggle" id="wbToggle">⏱ Build a workout by time</button>
-  <div class="wb-panel" id="wbPanel" style="display:none;">
-    <div class="wb-row">
-      <span class="row-label">Day</span>
-      <div class="wb-days" id="wbDays"></div>
-    </div>
-    <div class="wb-row">
-      <span class="row-label">Minutes available</span>
-      <input type="number" id="wbMinutes" min="5" max="180" value="45" step="5">
-      <button class="wb-build-btn" id="wbBuildBtn">Build</button>
-    </div>
-    <div id="wbSummary"></div>
-    <div class="wb-note">Estimate compresses rest toward how people actually train under time pressure: primary lift rest capped around 2 min, everything else around 1 min. Main lifts always stay the same; accessory work is pulled from your day's own list plus related Muscle Library exercises and reshuffles each time you tap Build — hit it again for different variety.</div>
-  </div>
-</div>
-
-<div class="filters">
-  <div id="settingsRow"></div>
-  <div class="filter-row" id="groupRow"></div>
-  <div class="filter-row" id="sectionRow"></div>
-  <div class="filter-row" id="programmeRow"></div>
-  <div class="filter-row" id="equipmentRow"></div>
-</div>
-
-<div class="results-meta">
-  <span id="resultCount">— exercises</span>
-  <span id="activeFilterLabel"></span>
-</div>
-
-<div class="backup-bar">
-  <button id="guideBtn" type="button">Setup guide</button>
-  <button id="backupBtn" type="button">Back up my data</button>
-  <button id="restoreBtn" type="button">Restore from backup</button>
-  <input type="file" id="restoreFile" accept="application/json" style="display:none;">
-  <span class="backup-msg" id="backupMsg"></span>
-  <span class="backup-reminder" id="backupReminder" style="display:none;"></span>
-</div>
-
-<main>
-  <div class="grid" id="grid"></div>
-  <div class="empty-state" id="emptyState" style="display:none;">
-    <h3>No matches</h3>
-    <p id="emptyText">Nothing found. Try a shorter search term or clear the active filters.</p>
-  </div>
-</main>
-
+<header class="topbar"><div class="brand">Workout Library</div><button type="button" id="ctxChip" class="ctx-chip"></button></header>
+<main id="app"></main>
+<nav id="tabbar" aria-label="Main"></nav>
+<input type="file" id="restoreFile" accept="application/json" style="display:none;">
 <div id="restTimer" role="timer" aria-live="off">
   <div class="rt-row">
     <div class="rt-time" id="rtTime">0:00</div>
@@ -1028,16 +1117,25 @@
 <p>If you ever see a red message saying <b>App files out of sync</b>, one file is older than the others. Upload every file again, wait two minutes, then reload.</p>
 </div></details>
 
-<details><summary>3. Using it during a workout</summary><div class="g-body">
+<details><summary>3. Using the app</summary><div class="g-body">
+<p>The bar at the bottom has five tabs.</p>
 <ul>
-<li><b>Goal</b> and <b>Where</b> at the top change the advice and the numbers. Strength is the default. Where lets you hide exercises you cannot do at the gym or at home.</li>
-<li>Tap <b>Show cues &amp; watch-outs</b> on a card to read the setup, grip, tempo, breathing and mistakes to avoid.</li>
+<li><b>Today</b> shows the session planned for today. Tick the circle when an exercise is done, log your weight, and tap <b>Finish workout</b> at the end. On a rest day it shows your next session.</li>
+<li><b>Schedule</b> is your week. First pick a template and your training days. Then tap a day to swap its session, or tap <b>Edit</b> on a session to rename it, reorder it, remove exercises or add new ones. <b>+ Mobility</b> adds the 8 daily mobility stretches to that day.</li>
+<li><b>Library</b> holds every exercise once. Browse by muscle or by type, or search. Open a card and tap <b>Add to a schedule session</b> to put it in your plan.</li>
+<li><b>Quick build</b> makes a one-off workout for the minutes you have. Pick a focus and a time, tap Build, then Start it today or save it as a session.</li>
+<li><b>More</b> opens <b>Progress</b>, with workouts per week and a strength trend for every lift you log. It also has your Goal, where you train, backup and restore, and this guide. You can also tap the chip at the top.</li>
+</ul>
+<p><b>On every card:</b></p>
+<ul>
+<li><b>Goal</b> and <b>Where</b> change the advice and the numbers. Strength is the default. Where hides exercises you cannot do at the gym or at home.</li>
+<li>Tap <b>Show cues &amp; details</b> to read the setup, grip, tempo, breathing and mistakes to avoid.</li>
 <li>The pills show your target, for example sets x reps, rest, and how hard to push (reps in reserve).</li>
 <li><b>Tap the Rest pill to start a countdown.</b> A bar appears at the bottom. Use <b>-15s</b> and <b>+15s</b> to adjust, and <b>Stop</b> to cancel. When it ends you get a beep and a short vibration where the phone allows it.</li>
 <li>The timer cannot ring while the phone is locked. The app asks the screen to stay awake while it counts. If your screen still turns off, raise Auto-Lock in iPhone Settings, Display and Brightness.</li>
-<li>After your last set, type the weight and tap <b>Log</b>. The card remembers your latest weight for next time.</li>
-<li><b>Build a workout by time</b> picks exercises that fit the minutes you have.</li>
-<li>Swipe a card sideways to add it to a programme or remove it.</li>
+<li>After your last set, type the weight and reps and tap <b>Log</b>. The card remembers your latest weight for next time.</li>
+<li>Under the Log button, the app tells you what to try next time. If you hit the top of the rep range, add weight. If not, keep the weight and aim for one more rep.</li>
+<li>Your schedule counts weeks. Every sixth week is a <b>deload week</b> with about half the sets. After that, the Schedule tab offers to swap accessory exercises. Main lifts (marked with the star in the session editor) never change.</li>
 </ul>
 </div></details>
 
@@ -1069,1300 +1167,15 @@
 </div></details>
 
 </div></div>
-
-<footer>Built from your training programme workbook · full step-by-step cues on every card</footer>
-
-<script src="data.js?v=5291f14a"></script>
+<script src="data.js?v=53637739"></script>
 <script>
-// ---------- Guard: data.js must load and match this file ----------
-if(typeof DATA === 'undefined' || typeof DATA_VERSION === 'undefined' || DATA_VERSION !== '5291f14a'){
+if(typeof DATA === 'undefined' || typeof DATA_VERSION === 'undefined' || DATA_VERSION !== '53637739' || typeof TEMPLATES === 'undefined'){
   document.body.insertAdjacentHTML('afterbegin',
     '<div style="padding:24px;font-family:sans-serif;color:#EDEDE9;background:#C1442D;font-size:16px;line-height:1.5;">' +
     '<b>App files out of sync.</b><br>data.js is missing or from a different version than index.html. ' +
-    'Upload every file from the latest package to GitHub together (index.html, data.js, sw.js, manifest.webmanifest and and the icon and font files), wait two minutes, then reload.</div>');
+    'Upload every file from the latest package to GitHub together, wait two minutes, then reload.</div>');
   throw new Error('data.js missing or out of sync');
 }
-
-
-
-// ---------- Weight log (localStorage, last entry only) ----------
-// ---------- Exercise data normalization ----------
-// Schema for an entry in DATA (add a new exercise by filling in as much of
-// this as you know - everything below is optional except id/exercise, and
-// gets a sane default or is auto-derived from what you did provide):
-//
-//   id           unique number (required - check it isn't reused)
-//   exercise     display name (required)
-//   execution    step-by-step how-to text
-//   watchouts    common form faults / safety notes
-//   gymVariant   gym-equipment version, if different from the main execution
-//   homeVariant  home/no-equipment version
-//   variants     alternate exercises, semicolon-separated
-//   setsReps     e.g. "3 x 8-12"  -> auto-derives `sets`
-//   rest         e.g. "90 sec" / "2 min"  -> auto-derives `restSec`
-//   noEquipment  true if genuinely doable with zero gym equipment
-//   dailyOrder   position (1-8) if part of the Daily Routine, else omit
-//   contexts     [{sectionGroup, section, category}, ...] - where this
-//                shows up: sectionGroup is "Workout Days", "Muscle Library",
-//                or "Mobility & Recovery"; section is the day name or muscle
-//                group or mobility sub-section; category is a short role
-//                label (e.g. "Primary", "Isolation", "Dynamic warm-up (hips)")
-//   muscleGroup  auto-derived from the Muscle Library context if omitted
-//   dayTags      auto-derived from Workout Days contexts + dailyOrder if omitted
-//   crossRef     optional array of strings pointing to a deliberately
-//                different prescription of the same exercise elsewhere
-//
-// Fields NOT listed above (sets, restSec) are always recomputed at load time
-// by normalizeExercise() below, so hand-edited values for those two are
-// ignored - edit setsReps/rest instead and the numbers derive automatically.
-const KNOWN_MUSCLE_GROUPS = ["Chest","Back","Shoulders","Quads","Hamstrings & Glutes","Calves","Biceps","Triceps","Core"];
-
-function normalizeExercise(e){
-  e.gymVariant = e.gymVariant || '';
-  e.homeVariant = e.homeVariant || '';
-  e.variants = e.variants || '';
-  e.execution = e.execution || '';
-  e.watchouts = e.watchouts || '';
-  e.setsReps = e.setsReps || '';
-  e.rest = e.rest || '';
-  e.dailyOrder = e.dailyOrder || null;
-  e.noEquipment = !!e.noEquipment;
-  e.crossRef = Array.isArray(e.crossRef) ? e.crossRef : null;
-  e.contexts = Array.isArray(e.contexts) ? e.contexts : [];
-
-  if(!e.muscleGroup){
-    const mlCtx = e.contexts.find(c => c.sectionGroup === "Muscle Library" && KNOWN_MUSCLE_GROUPS.includes(c.section));
-    if(mlCtx) e.muscleGroup = mlCtx.section;
-    else if(e.contexts.some(c => c.sectionGroup === "Mobility & Recovery")) e.muscleGroup = "Mobility & Recovery";
-    else e.muscleGroup = "Core"; // safest fallback - visible somewhere rather than lost
-  }
-
-  if(!Array.isArray(e.dayTags)){
-    e.dayTags = e.contexts.filter(c => c.sectionGroup === "Workout Days").map(c => c.section);
-    if(e.dailyOrder && !e.dayTags.includes("Daily Routine")) e.dayTags.push("Daily Routine");
-  }
-
-  const setsMatch = e.setsReps.match(/^\s*(\d+)\s*[x×]/);
-  e.sets = setsMatch ? parseInt(setsMatch[1], 10) : 3;
-
-  if(e.rest){
-    const minMatch = e.rest.match(/(\d+)\s*min/);
-    const secMatch = e.rest.match(/(\d+)\s*sec/);
-    e.restSec = minMatch ? parseInt(minMatch[1], 10) * 60 : (secMatch ? parseInt(secMatch[1], 10) : 60);
-  } else {
-    e.restSec = 60;
-  }
-
-  // Some contexts (e.g. the same lift programmed at different intensities on
-  // different days) carry their own setsReps/rest override. Parse those the
-  // same way so day-specific views and the workout builder's duration math
-  // both use the right numbers, not the card's general-default ones.
-  e.contexts.forEach(c => {
-    if(c.setsReps){
-      const m = c.setsReps.match(/^\s*(\d+)\s*[x×]/);
-      c.sets = m ? parseInt(m[1], 10) : e.sets;
-    }
-    if(c.rest){
-      const mm = c.rest.match(/(\d+)\s*min/);
-      const ss = c.rest.match(/(\d+)\s*sec/);
-      c.restSec = mm ? parseInt(mm[1], 10) * 60 : (ss ? parseInt(ss[1], 10) : e.restSec);
-    }
-  });
-
-  return e;
-}
-DATA.forEach(normalizeExercise);
-
-// Dev-time sanity checks - console-only, zero cost/visibility to the end
-// user, but catches the most common mistakes when hand-adding an exercise.
-(function sanityCheckData(){
-  const seenIds = new Set();
-  DATA.forEach(e => {
-    if(seenIds.has(e.id)) console.warn('[data check] Duplicate id', e.id, 'on', e.exercise);
-    seenIds.add(e.id);
-    if(!e.exercise) console.warn('[data check] Exercise with no name, id', e.id);
-    if(!e.execution) console.warn('[data check] "' + e.exercise + '" has no execution text');
-    if(e.contexts.length === 0) console.warn('[data check] "' + e.exercise + '" has no contexts - it will never appear under any muscle group filter unless it exists elsewhere');
-  });
-})();
-
-const LOG_KEY = 'rackref_logs_v1';
-function loadLogs(){
-  try { return JSON.parse(localStorage.getItem(LOG_KEY)) || {}; } catch(e) { return {}; }
-}
-function saveLogs(logs){
-  try { localStorage.setItem(LOG_KEY, JSON.stringify(logs)); } catch(e) { /* storage unavailable */ }
-}
-let LOGS = loadLogs();
-
-// Best-effort: ask the browser not to auto-evict this site's storage under pressure.
-// This does NOT protect against the user deliberately clearing site data.
-if(navigator.storage && navigator.storage.persist){
-  navigator.storage.persist().catch(() => {});
-}
-
-// ---------- Change tracker (defined properly below, once LOGS and
-// programmeOverlay both exist) ----------
-
-function normEx(name){ return name.trim().toLowerCase(); }
-function getLast(name){
-  const entry = LOGS[normEx(name)];
-  if(!entry) return null;
-  return entry;
-}
-function setLast(name, weight, reps){
-  LOGS[normEx(name)] = { weight, reps, date: new Date().toISOString().slice(0,10) };
-  saveLogs(LOGS);
-  refreshChangeIndicator();
-}
-function formatLast(entry){
-  if(!entry) return '<span class="log-last empty">No weight logged yet</span>';
-  return `<span class="log-last">Last: <b>${entry.weight} kg</b> × <b>${entry.reps}</b></span>`;
-}
-
-function diagramLinkFor(name){ return LINKS[name] || null; }
-
-// ---------- Custom programme overlay (localStorage) ----------
-// Base programme membership (Day 1/2/3, contexts) is baked into DATA at build
-// time. User edits (add/remove/switch exercises, new programmes) live in a
-// separate localStorage overlay so they survive future app updates.
-const PROGRAMME_OVERLAY_KEY = 'rackref_programme_overlay_v1';
-function loadProgrammeOverlay(){
-  try {
-    const raw = localStorage.getItem(PROGRAMME_OVERLAY_KEY);
-    if(!raw) return { customProgrammes: [], added: {}, removed: {}, hiddenProgrammes: [] };
-    const p = JSON.parse(raw);
-    return {
-      customProgrammes: Array.isArray(p.customProgrammes) ? p.customProgrammes : [],
-      added: p.added || {},
-      removed: p.removed || {},
-      hiddenProgrammes: Array.isArray(p.hiddenProgrammes) ? p.hiddenProgrammes : []
-    };
-  } catch(e){ return { customProgrammes: [], added: {}, removed: {}, hiddenProgrammes: [] }; }
-}
-function saveProgrammeOverlay(){
-  try { localStorage.setItem(PROGRAMME_OVERLAY_KEY, JSON.stringify(programmeOverlay)); } catch(e){}
-}
-let programmeOverlay = loadProgrammeOverlay();
-
-// ---------- Change tracker: compares current data against a snapshot taken
-// at the last backup/restore, so "changes pending" reflects the real net
-// difference - not just a raw count of edit operations (which would wrongly
-// stay nonzero if you e.g. created a programme then deleted it again).
-const BACKUP_BASELINE_KEY = 'rackref_backup_baseline_v1';
-function emptyOverlay(){ return { customProgrammes: [], added: {}, removed: {}, hiddenProgrammes: [] }; }
-function loadBaseline(){
-  try {
-    const raw = localStorage.getItem(BACKUP_BASELINE_KEY);
-    if(raw) return JSON.parse(raw);
-  } catch(e){}
-  return { logs: {}, overlay: emptyOverlay() };
-}
-function saveBaseline(){
-  try { localStorage.setItem(BACKUP_BASELINE_KEY, JSON.stringify({ logs: LOGS, overlay: programmeOverlay })); } catch(e){}
-}
-let backupBaseline = loadBaseline();
-
-function countPendingChanges(){
-  let count = 0;
-  const baseLogs = backupBaseline.logs || {};
-  const baseOverlay = backupBaseline.overlay || emptyOverlay();
-
-  const allLogKeys = new Set([...Object.keys(baseLogs), ...Object.keys(LOGS)]);
-  allLogKeys.forEach(k => { if(JSON.stringify(baseLogs[k]) !== JSON.stringify(LOGS[k])) count++; });
-
-  const baseProgs = new Set(baseOverlay.customProgrammes || []);
-  const curProgs = new Set(programmeOverlay.customProgrammes || []);
-  new Set([...baseProgs, ...curProgs]).forEach(p => { if(baseProgs.has(p) !== curProgs.has(p)) count++; });
-
-  const baseHidden = new Set(baseOverlay.hiddenProgrammes || []);
-  const curHidden = new Set(programmeOverlay.hiddenProgrammes || []);
-  new Set([...baseHidden, ...curHidden]).forEach(p => { if(baseHidden.has(p) !== curHidden.has(p)) count++; });
-
-  const allAddedDays = new Set([...Object.keys(baseOverlay.added||{}), ...Object.keys(programmeOverlay.added||{})]);
-  allAddedDays.forEach(day => {
-    const baseDay = (baseOverlay.added||{})[day] || {};
-    const curDay = (programmeOverlay.added||{})[day] || {};
-    new Set([...Object.keys(baseDay), ...Object.keys(curDay)]).forEach(ex => {
-      if(baseDay[ex] !== curDay[ex]) count++;
-    });
-  });
-
-  const allRemovedDays = new Set([...Object.keys(baseOverlay.removed||{}), ...Object.keys(programmeOverlay.removed||{})]);
-  allRemovedDays.forEach(day => {
-    const baseList = new Set((baseOverlay.removed||{})[day] || []);
-    const curList = new Set((programmeOverlay.removed||{})[day] || []);
-    new Set([...baseList, ...curList]).forEach(ex => { if(baseList.has(ex) !== curList.has(ex)) count++; });
-  });
-
-  return count;
-}
-function refreshChangeIndicator(){ renderBackupReminder(); }
-function markBackedUp(){ saveBaseline(); backupBaseline = loadBaseline(); renderBackupReminder(); }
-function renderBackupReminder(){
-  const el = document.getElementById('backupReminder');
-  if(!el) return;
-  const n = countPendingChanges();
-  if(n > 0){
-    el.style.display = 'inline';
-    el.textContent = `${n} change${n===1?'':'s'} not backed up`;
-  } else {
-    el.style.display = 'none';
-    el.textContent = '';
-  }
-}
-
-
-function allProgrammes(){
-  return WORKOUT_DAYS.filter(d => !programmeOverlay.hiddenProgrammes.includes(d)).concat(programmeOverlay.customProgrammes);
-}
-function effectiveDayTags(e){
-  const removedSet = new Set();
-  Object.keys(programmeOverlay.removed).forEach(day => {
-    if((programmeOverlay.removed[day]||[]).includes(e.exercise)) removedSet.add(day);
-  });
-  const base = e.dayTags.filter(day =>
-    (day === "Daily Routine" || !removedSet.has(day)) && !programmeOverlay.hiddenProgrammes.includes(day));
-  const added = Object.keys(programmeOverlay.added).filter(day =>
-    programmeOverlay.added[day] && programmeOverlay.added[day][e.exercise] !== undefined
-    && !programmeOverlay.hiddenProgrammes.includes(day));
-  return Array.from(new Set(base.concat(added)));
-}
-function categoryForDay(e, day){
-  if(programmeOverlay.added[day] && programmeOverlay.added[day][e.exercise] !== undefined){
-    return programmeOverlay.added[day][e.exercise];
-  }
-  const ctx = e.contexts.find(c => c.sectionGroup === "Workout Days" && c.section === day);
-  return ctx ? ctx.category : "Isolation";
-}
-function addToProgramme(exerciseName, day, category){
-  if(!programmeOverlay.added[day]) programmeOverlay.added[day] = {};
-  programmeOverlay.added[day][exerciseName] = category;
-  if(programmeOverlay.removed[day]){
-    programmeOverlay.removed[day] = programmeOverlay.removed[day].filter(n => n !== exerciseName);
-  }
-  saveProgrammeOverlay();
-  refreshChangeIndicator();
-}
-function removeFromProgramme(exerciseName, day){
-  if(programmeOverlay.added[day] && programmeOverlay.added[day][exerciseName] !== undefined){
-    delete programmeOverlay.added[day][exerciseName];
-  } else {
-    if(!programmeOverlay.removed[day]) programmeOverlay.removed[day] = [];
-    if(!programmeOverlay.removed[day].includes(exerciseName)) programmeOverlay.removed[day].push(exerciseName);
-  }
-  saveProgrammeOverlay();
-  refreshChangeIndicator();
-}
-function createProgramme(name){
-  name = (name||'').trim().slice(0, 40);
-  if(!name) return false;
-  if(allProgrammes().includes(name)) return false;
-  programmeOverlay.customProgrammes.push(name);
-  saveProgrammeOverlay();
-  refreshChangeIndicator();
-  return true;
-}
-
-function deleteProgramme(name){
-  const isCustom = programmeOverlay.customProgrammes.includes(name);
-  const isBuiltIn = WORKOUT_DAYS.includes(name) || name === "Daily Routine";
-  if(!isCustom && !isBuiltIn) return false;
-
-  if(isCustom){
-    // A custom programme is fully owned by the overlay - just remove it.
-    programmeOverlay.customProgrammes = programmeOverlay.customProgrammes.filter(n => n !== name);
-  } else {
-    // Built-in programmes (Day 1/2/3, Daily Routine) aren't overlay data, so
-    // "deleting" one means hiding it from every view instead of removing it -
-    // the exercise library itself is untouched, and this is reversible by
-    // restoring a backup taken before the hide, even though there's no
-    // in-app "unhide" button yet.
-    if(!programmeOverlay.hiddenProgrammes.includes(name)) programmeOverlay.hiddenProgrammes.push(name);
-  }
-  // Either way, any exercises added specifically to this programme, or
-  // removed from it, no longer mean anything once it's gone/hidden.
-  delete programmeOverlay.added[name];
-  delete programmeOverlay.removed[name];
-  saveProgrammeOverlay();
-  refreshChangeIndicator();
-
-  // Clean up anything currently referencing the now-deleted programme so the
-  // UI doesn't end up filtering by, or building a workout for, a ghost.
-  state.programmes.delete(name);
-  if(wbState.day === name) wbState.day = allProgrammes()[0] || null;
-  if(builtWorkout && builtWorkout.day === name) builtWorkout = null;
-  return true;
-}
-
-const GROUPS = ["All", "Chest", "Back", "Shoulders", "Quads", "Hamstrings & Glutes", "Calves", "Biceps", "Triceps", "Core", "Mobility & Recovery"];
-function programmeTags(){
-  const tags = allProgrammes();
-  if(!programmeOverlay.hiddenProgrammes.includes("Daily Routine")) tags.push("Daily Routine");
-  return tags;
-}
-
-
-// ---------- Training goal and gym/home view ----------
-const GG_GOAL_KEY = 'rackref_goal_v1';
-const GG_PLACE_KEY = 'rackref_place_v1';
-const GG_PLACES = [{id:'both',label:'Gym + home'},{id:'gym',label:'Gym'},{id:'home',label:'Home'}];
-function ggRead(key, allowed, def){
-  try { const v = localStorage.getItem(key); return allowed.indexOf(v) !== -1 ? v : def; } catch(err) { return def; }
-}
-function ggWrite(key, val){ try { localStorage.setItem(key, val); } catch(err) {} }
-function ggGoalLabel(){ const g = GG.goals.find(x => x.id === state.goal); return g ? g.label : ''; }
-function ggLoadText(e){
-  let t = e.rh ? GG.rehab : ((GG.load[state.goal] || {})[e.lk] || '');
-  if(e.sf && !e.rh) t = GG.safety[e.sf] + t;
-  return t;
-}
-function ggDetailsHtml(e){
-  const tempo = GG.tempo[e.tk] || '';
-  const load = ggLoadText(e);
-  const badge = e.rh ? 'Recovery exercise' : ggGoalLabel();
-  return (tempo ? '<h4>Tempo &amp; breathing</h4><p>' + escapeHtml(tempo) + '</p>' : '') +
-    (load ? '<h4>Load &amp; progression<span class="goal-badge">' + escapeHtml(badge) + '</span></h4><p>' + escapeHtml(load) + '</p>' : '');
-}
-function ggRx(e){
-  if(e.rh || state.goal === 'strength') return null;
-  const r = (GG.rx[state.goal] || {})[e.lk];
-  if(!r) return null;
-  return { sets: r[0], setsReps: r[0] + ' x ' + r[1], rest: r[2], restSec: r[3] };
-}
-function ggEffortPill(e){
-  if(e.rh || GG.effortKeys.indexOf(e.lk) === -1) return '';
-  return '<span class="pill">' + escapeHtml(GG.effort[state.goal]) + '</span>';
-}
-function ggPlaceOk(e){
-  if(state.place !== 'home') return true;
-  if(e.noEquipment) return true;
-  return !!(e.homeVariant && e.homeVariant.replace(/[—\s-]/g, ''));
-}
-
-let state = {
-  query: "",
-  group: "All",
-  sections: new Set(),  // sub-sections within Mobility & Recovery only
-  programmes: new Set(),  // Day 1 / Day 2 / Day 3 / Daily Routine tag filters
-  noEquipmentOnly: false,
-  goal: ggRead(GG_GOAL_KEY, GG.goals.map(g => g.id), 'strength'),
-  place: ggRead(GG_PLACE_KEY, GG_PLACES.map(p => p.id), 'both')
-};
-
-const groupRow = document.getElementById('groupRow');
-const sectionRow = document.getElementById('sectionRow');
-const programmeRow = document.getElementById('programmeRow');
-const equipmentRow = document.getElementById('equipmentRow');
-
-const settingsRow = document.getElementById('settingsRow');
-function renderSettingsRow(){
-  settingsRow.innerHTML = '';
-  const mkRow = (label, opts, cur, onPick) => {
-    const row = document.createElement('div');
-    row.className = 'filter-row';
-    const lab = document.createElement('span');
-    lab.className = 'row-label';
-    lab.textContent = label;
-    row.appendChild(lab);
-    const seg = document.createElement('div');
-    seg.className = 'seg';
-    row.appendChild(seg);
-    opts.forEach(o => {
-      const b = document.createElement('button');
-      b.className = 'chip' + (o.id === cur ? ' active' : '');
-      b.textContent = o.label;
-      b.addEventListener('click', () => onPick(o.id));
-      seg.appendChild(b);
-    });
-    return row;
-  };
-  settingsRow.appendChild(mkRow('Goal', GG.goals, state.goal, id => {
-    state.goal = id; ggWrite(GG_GOAL_KEY, id); renderSettingsRow(); render();
-  }));
-  settingsRow.appendChild(mkRow('Where', GG_PLACES, state.place, id => {
-    state.place = id; ggWrite(GG_PLACE_KEY, id); renderSettingsRow(); render();
-  }));
-  const f = document.createElement('div');
-  f.className = 'goal-focus';
-  f.textContent = GG.focus[state.goal] || '';
-  settingsRow.appendChild(f);
-}
-const grid = document.getElementById('grid');
-const emptyState = document.getElementById('emptyState');
-const emptyText = document.getElementById('emptyText');
-const resultCount = document.getElementById('resultCount');
-const activeFilterLabel = document.getElementById('activeFilterLabel');
-const searchInput = document.getElementById('searchInput');
-const clearBtn = document.getElementById('clearBtn');
-
-function sectionsForGroup(group){
-  // Sub-section filtering only makes sense within Mobility & Recovery
-  // (Stretching & Mobility vs Lower Back Recovery). Muscle groups are
-  // already the finest level of the primary nav.
-  if(group !== "Mobility & Recovery") return [];
-  const set = new Set();
-  DATA.forEach(e => { e.contexts.forEach(c => { if(c.sectionGroup === "Mobility & Recovery") set.add(c.section); }); });
-  return Array.from(set);
-}
-
-function countFor(filterFn){
-  return DATA.filter(filterFn).length;
-}
-
-function renderGroupChips(){
-  groupRow.innerHTML = '<span class="row-label">Muscle group</span>';
-  GROUPS.forEach(g => {
-    const btn = document.createElement('button');
-    btn.className = 'chip group-chip' + (state.group === g ? ' active' : '');
-    btn.dataset.group = g === "All" ? "" : g;
-    let n;
-    if(g === "All") n = DATA.length;
-    else n = countFor(e => e.muscleGroup === g);
-    btn.innerHTML = escapeHtml(g) + '<span class="count">' + n + '</span>';
-    btn.addEventListener('click', () => {
-      state.group = g;
-      state.sections = new Set();
-      renderGroupChips();
-      renderSectionChips();
-      renderProgrammeChips();
-      renderEquipmentChip();
-      render();
-    });
-    groupRow.appendChild(btn);
-  });
-}
-
-function renderSectionChips(){
-  sectionRow.innerHTML = '';
-  const secs = sectionsForGroup(state.group);
-  if(secs.length === 0){
-    sectionRow.style.display = 'none';
-    return;
-  }
-  sectionRow.style.display = 'flex';
-  const label = document.createElement('span');
-  label.className = 'row-label';
-  label.textContent = 'Section';
-  sectionRow.appendChild(label);
-  secs.forEach(s => {
-    const btn = document.createElement('button');
-    const active = state.sections.has(s);
-    btn.className = 'chip' + (active ? ' active' : '');
-    const n = countFor(e => e.muscleGroup === state.group && e.contexts.some(c => c.section === s));
-    btn.innerHTML = escapeHtml(s) + '<span class="count">' + n + '</span>';
-    btn.addEventListener('click', () => {
-      if(state.sections.has(s)) state.sections.delete(s);
-      else state.sections.add(s);
-      renderSectionChips();
-      render();
-    });
-    sectionRow.appendChild(btn);
-  });
-}
-
-function renderProgrammeChips(){
-  programmeRow.innerHTML = '<span class="row-label">Programme</span>';
-  programmeTags().forEach(tag => {
-    const isCustom = programmeOverlay.customProgrammes.includes(tag);
-    const btn = document.createElement('button');
-    const active = state.programmes.has(tag);
-    btn.className = 'chip chip-deletable' + (active ? ' active' : '');
-    const n = countFor(e => effectiveDayTags(e).includes(tag));
-    const shortLabel = tag.replace(/ \(.*\)/, ''); // "Day 1 (Squat Focus)" -> "Day 1"
-    btn.innerHTML = escapeHtml(shortLabel) + '<span class="count">' + n + '</span>'
-      + '<span class="chip-delete" data-delete-programme="' + escapeHtml(tag) + '" title="Delete programme">&times;</span>';
-    btn.addEventListener('click', (ev) => {
-      if(ev.target.closest('[data-delete-programme]')) return; // handled separately below
-      if(state.programmes.has(tag)) state.programmes.delete(tag);
-      else state.programmes.add(tag);
-      renderProgrammeChips();
-      render();
-    });
-    programmeRow.appendChild(btn);
-  });
-  programmeRow.querySelectorAll('[data-delete-programme]').forEach(el => {
-    el.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      const name = el.dataset.deleteProgramme;
-      const isCustom = programmeOverlay.customProgrammes.includes(name);
-      const msg = isCustom
-        ? `Delete the "${name}" programme? Exercises added specifically to it will lose that tag - the exercises themselves aren't affected.`
-        : `Hide "${name}"? It'll disappear from your filters and workout builder. The exercise library itself isn't changed, but there's no in-app "unhide" yet - you'd need to restore a backup taken before this to bring it back.`;
-      if(confirm(msg)){
-        deleteProgramme(name);
-        renderProgrammeChips();
-        renderWbDays();
-        render();
-      }
-    });
-  });
-}
-
-function renderEquipmentChip(){
-  equipmentRow.innerHTML = '';
-  const btn = document.createElement('button');
-  const n = countFor(e => {
-    if(!e.noEquipment) return false;
-    if(state.programmes.has("Daily Routine")) return !!e.dailyOrder;
-    if(state.group !== "All") return e.muscleGroup === state.group;
-    return true;
-  });
-  btn.className = 'chip' + (state.noEquipmentOnly ? ' active' : '');
-  btn.innerHTML = '🏠 No equipment needed<span class="count">' + n + '</span>';
-  btn.addEventListener('click', () => {
-    state.noEquipmentOnly = !state.noEquipmentOnly;
-    renderEquipmentChip();
-    render();
-  });
-  equipmentRow.appendChild(btn);
-}
-
-function highlight(text, q){
-  if(!q) return escapeHtml(text);
-  const idx = text.toLowerCase().indexOf(q.toLowerCase());
-  if(idx === -1) return escapeHtml(text);
-  return escapeHtml(text.slice(0,idx)) + '<mark>' + escapeHtml(text.slice(idx, idx+q.length)) + '</mark>' + escapeHtml(text.slice(idx+q.length));
-}
-const ESCAPE_MAP = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
-function escapeHtml(str){
-  // Pure string replace - avoids creating a DOM node on every call, which
-  // matters here since this runs hundreds of times per render (every card
-  // field, every chip label) and render() fires on every search keystroke.
-  return String(str == null ? '' : str).replace(/[&<>"']/g, ch => ESCAPE_MAP[ch]);
-}
-
-function matchesQuery(e, q){
-  if(!q) return true;
-  const ctxText = e.contexts.map(c => c.category + ' ' + c.section).join(' ');
-  const hay = [e.exercise, ctxText, e.muscleGroup, effectiveDayTags(e).join(' '), e.execution, e.watchouts, e.gymVariant, e.homeVariant, e.variants].join(' ').toLowerCase();
-  return hay.includes(q.toLowerCase());
-}
-
-function getFiltered(){
-  let list = DATA;
-  if(state.group !== "All"){
-    list = list.filter(e => e.muscleGroup === state.group);
-    if(state.sections.size > 0){
-      list = list.filter(e => e.contexts.some(c => state.sections.has(c.section)));
-    }
-  }
-  if(state.programmes.size > 0){
-    list = list.filter(e => effectiveDayTags(e).some(t => state.programmes.has(t)));
-  }
-  if(state.query){
-    list = list.filter(e => matchesQuery(e, state.query));
-  }
-  if(state.noEquipmentOnly){
-    list = list.filter(e => e.noEquipment);
-  }
-  if(state.place === 'home'){
-    list = list.filter(ggPlaceOk);
-  }
-  // Daily Routine has a meaningful performance order - show it in that order
-  // when it's the only programme filter active (and no muscle-group narrowing).
-  if(state.programmes.has("Daily Routine") && state.programmes.size === 1){
-    list = [...list].sort((a,b) => (a.dailyOrder||0) - (b.dailyOrder||0));
-  }
-  return list;
-}
-
-function cardHtml(e, q, contextDay){
-  const groupAttr = e.muscleGroup === "Mobility & Recovery" ? "Mobility & Recovery" : "Muscle Library";
-
-  // If a single specific programme/day is the active filter (or we're inside
-  // a built time-boxed workout for that day), use that day's own prescription
-  // where this exercise has one. Otherwise show the card's general default -
-  // this is deliberately NOT applied to exercises whose variation is safety-
-  // based (e.g. Lower Back Recovery versions) rather than day-intensity-based,
-  // since those need to stay visibly distinct, not hidden behind a filter.
-  const dayCtx = contextDay ? e.contexts.find(c => c.sectionGroup === "Workout Days" && c.section === contextDay) : null;
-  const rx = ggRx(e);
-  const displaySetsReps = rx ? rx.setsReps : ((dayCtx && dayCtx.setsReps) ? dayCtx.setsReps : e.setsReps);
-  const displayRest = rx ? rx.rest : ((dayCtx && dayCtx.rest) ? dayCtx.rest : e.rest);
-
-  // Workout-day roles (Primary/Secondary/Isolation/Core) only make sense next
-  // to the day they apply to - shown bare, "Secondary" reads like a general
-  // exercise ranking rather than "secondary lift on Day 1 specifically", which
-  // is actively misleading when browsing by muscle group instead of by day.
-  const categoryTags = e.contexts.map(c => {
-    if(!c.category) return null;
-    if(c.sectionGroup === "Workout Days"){
-      const shortDay = c.section.replace(/ \(.*\)/, '');
-      return `${c.category} \u00b7 ${shortDay}`;
-    }
-    return c.category;
-  }).filter(Boolean);
-  // Programmes added via the swipe "Add" action live in the overlay, not in
-  // e.contexts, so they need the same day-role labelling applied separately
-  // for the tag to show up at all, let alone consistently.
-  Object.keys(programmeOverlay.added).forEach(day => {
-    const cat = programmeOverlay.added[day] && programmeOverlay.added[day][e.exercise];
-    if(cat !== undefined){
-      const shortDay = day.replace(/ \(.*\)/, '');
-      categoryTags.push(`${cat} \u00b7 ${shortDay}`);
-    }
-  });
-  const myDayTags = effectiveDayTags(e);
-  const dayTagsHtml = myDayTags.length ? `
-    <div class="day-tags">${myDayTags.map(t => `<span class="day-tag">${escapeHtml(t.replace(/ \(.*\)/, ''))}</span>`).join('')}</div>` : '';
-  const crossRefHtml = (!ggRx(e) && e.crossRef && e.crossRef.length) ? `
-    <div class="cross-ref">Different prescription elsewhere: ${e.crossRef.map(escapeHtml).join(' · ')}</div>` : '';
-  const gymHome = (e.gymVariant || e.homeVariant) ? `
-    ${state.place !== 'home' ? `<div class="variant-line"><b>Gym:</b> ${highlight(e.gymVariant||'—', q)}</div>` : ''}
-    ${state.place !== 'gym' ? `<div class="variant-line"><b>Home:</b> ${highlight(e.homeVariant||'—', q)}</div>` : ''}` : '';
-  const variantsLine = e.variants ? `<div class="variant-line"><b>Variants:</b> ${highlight(e.variants, q)}</div>` : '';
-  const restPill = displayRest ? `<button type="button" class="pill rest-pill" data-rest="${escapeHtml(displayRest)}" data-rest-name="${escapeHtml(e.exercise)}" aria-label="Start rest timer, ${escapeHtml(displayRest)}">\u25B6 Rest ${escapeHtml(displayRest)}</button>` : '';
-  const dailyBadge = e.dailyOrder ? `<div class="daily-badge">${e.dailyOrder}</div>` : '';
-
-  const last = getLast(e.exercise);
-  const exAttr = escapeHtml(normEx(e.exercise));
-  const link = diagramLinkFor(e.exercise);
-  const diagramHtml = link ? `
-    <a class="diagram-link${(link.approx || link.other) ? ' fallback' : ''}" href="${escapeHtml(link.url)}" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-      ${link.approx ? 'View closest demo' : (link.other ? 'View demo (other site)' : 'View demo')}
-    </a>` : '';
-
-  return `
-  <div class="card-swipe" data-id="${e.id}">
-    <div class="card-actions-bg">
-      <button class="swipe-action swipe-add" data-swipe-action="add" data-id="${e.id}">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-        Add
-      </button>
-      <button class="swipe-action swipe-switch" data-swipe-action="switch" data-id="${e.id}">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-        Switch
-      </button>
-      <button class="swipe-action swipe-remove" data-swipe-action="remove" data-id="${e.id}">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-        Remove
-      </button>
-    </div>
-  <article class="card" data-group="${groupAttr}" data-id="${e.id}" data-exercise="${exAttr}">
-    <div class="card-top">
-      <div class="card-top-text">
-        <div class="card-section">${escapeHtml(e.muscleGroup)}</div>
-        <h3 class="card-name">${highlight(e.exercise, q)}</h3>
-        ${diagramHtml}
-      </div>
-      ${dailyBadge}
-    </div>
-    ${dayTagsHtml}
-    <div class="meta-row">
-      ${categoryTags.map(c => `<span class="category-tag">${highlight(c, q)}</span>`).join('')}
-      <span class="pill strong">${escapeHtml(displaySetsReps || '—')}</span>
-      ${restPill}
-      ${ggEffortPill(e)}
-    </div>
-    ${crossRefHtml}
-    ${gymHome}
-    ${variantsLine}
-    <button class="toggle-btn" data-action="toggle">
-      <span class="toggle-label">Show cues &amp; watch-outs</span>
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-    </button>
-    <div class="details">
-      <h4>Execution</h4>
-      <p>${highlight(e.execution || '—', q)}</p>
-      ${ggDetailsHtml(e)}
-      <div class="watchout">
-        <h4>Watch-outs</h4>
-        <p>${highlight(e.watchouts || '—', q)}</p>
-      </div>
-    </div>
-    <div class="log-row" data-log-for="${exAttr}">
-      ${formatLast(last)}
-      <div class="log-inputs">
-        <input type="number" inputmode="decimal" class="log-weight" placeholder="kg" min="0" step="0.5">
-        <span class="x">&times;</span>
-        <input type="number" inputmode="numeric" class="log-reps" placeholder="reps" min="0" step="1">
-        <button class="log-save" data-action="log">Log</button>
-      </div>
-    </div>
-  </article>
-  </div>`;
-}
-
-// ---------- Workout builder ----------
-const WORKOUT_DAYS = ["Day 1 (Squat Focus)", "Day 2 (Bench Focus)", "Day 3 (Deadlift Focus)"];
-const PRIORITY_ORDER = ["Primary", "Secondary", "Core", "Isolation"]; // Core kept above Isolation given lower-back rehab priority
-const SETUP_OVERHEAD_SEC = 90;   // walking to equipment, adjusting, warming up
-const WORK_PER_SET_SEC = 40;     // time under tension + transition between sets
-
-const COMPRESSED_REST_CAP_SEC = 60;  // rest cap applied to Secondary/Isolation/Core when time-boxing
-const PRIMARY_REST_CAP_SEC = 120;    // rest cap applied to the Primary lift when time-boxing (e.g. 3 min -> 2 min)
-
-let wbState = { day: WORKOUT_DAYS[0] };
-let builtWorkout = null; // {day, items, totalSec, targetSec, dropped: [], breakdown: []}
-
-function estimateExerciseSeconds(e, category, day){
-  // If this exercise has a day-specific prescription override (e.g. the same
-  // lift trained lighter on one day, heavier on another), use that day's own
-  // sets/rest for the estimate rather than the card's general-default numbers.
-  const ctx = day && e.contexts.find(c => c.sectionGroup === "Workout Days" && c.section === day);
-  const rx = ggRx(e);
-  const sets = rx ? rx.sets : ((ctx && typeof ctx.sets === 'number') ? ctx.sets : e.sets);
-  const baseRestSec = rx ? rx.restSec : ((ctx && typeof ctx.restSec === 'number') ? ctx.restSec : e.restSec);
-  // Rest is compressed toward how people actually train under a real time crunch,
-  // not the relaxed full-session numbers. The primary lift gets a gentler cap
-  // (e.g. 3 min -> 2 min) since it's the heaviest, highest fatigue-risk work;
-  // everything else compresses further.
-  const cap = category === "Primary" ? PRIMARY_REST_CAP_SEC : COMPRESSED_REST_CAP_SEC;
-  const effectiveRest = Math.min(baseRestSec, cap);
-  return SETUP_OVERHEAD_SEC + sets * (WORK_PER_SET_SEC + effectiveRest);
-}
-
-function shuffle(arr){
-  const a = [...arr];
-  for(let i = a.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function buildWorkout(day, minutes){
-  const targetSec = minutes * 60;
-
-  const dayExercises = DATA
-    .filter(e => effectiveDayTags(e).includes(day))
-    .map(e => {
-      const category = categoryForDay(e, day);
-      return { e, category, seconds: estimateExerciseSeconds(e, category, day) };
-    });
-
-  // Main lifts (Primary/Secondary) are the ones you're tracking week to week -
-  // always included, always the same, never shuffled.
-  const mainItems = dayExercises
-    .filter(x => x.category === "Primary" || x.category === "Secondary")
-    .sort((a,b) => PRIORITY_ORDER.indexOf(a.category) - PRIORITY_ORDER.indexOf(b.category));
-
-  // The day's own programmed accessory work (Isolation/Core).
-  const dayAccessory = dayExercises.filter(x => x.category === "Isolation" || x.category === "Core");
-
-  // Bonus pool: other Muscle Library exercises for the same muscle groups this
-  // day already trains, so extra time gets filled with relevant work rather
-  // than random unrelated exercises. Excludes anything already in this day.
-  const dayMuscleGroups = new Set(dayExercises.map(x => x.e.muscleGroup));
-  const usedNames = new Set(dayExercises.map(x => x.e.exercise));
-  const bonusPool = DATA
-    .filter(e => dayMuscleGroups.has(e.muscleGroup)
-      && e.muscleGroup !== "Mobility & Recovery"
-      && !usedNames.has(e.exercise)
-      && e.contexts.some(c => c.sectionGroup === "Muscle Library"))
-    .map(e => {
-      const ctx = e.contexts.find(c => c.sectionGroup === "Muscle Library");
-      return { e, category: ctx.category, seconds: estimateExerciseSeconds(e, "Isolation"), bonus: true };
-    });
-
-  // Accessory work (day's own + library bonus) is shuffled together each build,
-  // so which ones make the cut - and their order - varies run to run, while the
-  // main lifts above stay fixed.
-  const supplementaryPool = shuffle([...dayAccessory, ...bonusPool]);
-
-  const items = [];
-  const dropped = [];
-  const breakdown = [];
-  let totalSec = 0;
-
-  mainItems.forEach(({e, category, seconds}) => {
-    items.push(e);
-    breakdown.push({ name: e.exercise, category, seconds, bonus: false });
-    totalSec += seconds;
-  });
-
-  supplementaryPool.forEach(({e, category, seconds, bonus}) => {
-    if(totalSec + seconds <= targetSec){
-      items.push(e);
-      breakdown.push({ name: e.exercise, category: bonus ? category + ' · extra' : category, seconds, bonus: !!bonus });
-      totalSec += seconds;
-    } else {
-      dropped.push(e.exercise);
-    }
-  });
-
-  return { day, items, totalSec, targetSec, dropped, breakdown };
-}
-
-function renderWbDays(){
-  const el = document.getElementById('wbDays');
-  el.innerHTML = '';
-  allProgrammes().forEach(d => {
-    const btn = document.createElement('button');
-    btn.className = 'wb-day-btn' + (wbState.day === d ? ' active' : '');
-    btn.textContent = d.replace(/ \(.*\)/, '');
-    btn.addEventListener('click', () => {
-      wbState.day = d;
-      renderWbDays();
-    });
-    el.appendChild(btn);
-  });
-}
-
-function formatMinSec(totalSec){
-  const m = Math.round(totalSec / 60);
-  return `~${m} min`;
-}
-
-function renderWbSummary(){
-  const el = document.getElementById('wbSummary');
-  if(!builtWorkout){ el.innerHTML = ''; return; }
-  const over = builtWorkout.totalSec > builtWorkout.targetSec;
-  const overBy = Math.round((builtWorkout.totalSec - builtWorkout.targetSec) / 60);
-  let html = `<div class="wb-summary">`;
-  html += `Built <b>${builtWorkout.items.length}</b> exercises for ${escapeHtml(builtWorkout.day.replace(/ \(.*\)/,''))} — estimated ${formatMinSec(builtWorkout.totalSec)}`;
-  if(over){
-    html += ` <span class="over-budget">(about ${overBy} min over your ${builtWorkout.targetSec/60}-min target — your main lifts alone need the time)</span>`;
-  }
-  html += `<div class="wb-breakdown">`;
-  builtWorkout.breakdown.forEach(b => {
-    html += `<div>${escapeHtml(b.name)} <span class="wb-cat">${escapeHtml(b.category)}</span> — ${formatMinSec(b.seconds)}</div>`;
-  });
-  html += `</div>`;
-  if(builtWorkout.dropped.length){
-    html += `<br>Dropped to fit the time: ${builtWorkout.dropped.map(escapeHtml).join(', ')}`;
-  }
-  html += `<br><button class="exit-btn" id="wbExit">Exit workout view</button></div>`;
-  el.innerHTML = html;
-  document.getElementById('wbExit').addEventListener('click', () => {
-    builtWorkout = null;
-    renderWbSummary();
-    render();
-  });
-}
-
-document.getElementById('wbToggle').addEventListener('click', () => {
-  const panel = document.getElementById('wbPanel');
-  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
-});
-document.getElementById('wbBuildBtn').addEventListener('click', () => {
-  const minutes = parseInt(document.getElementById('wbMinutes').value, 10) || 45;
-  builtWorkout = buildWorkout(wbState.day, minutes);
-  renderWbSummary();
-  render();
-});
-renderWbDays();
-
-function activeSingleDayFilter(){
-  // Only meaningful when exactly one programme is selected and it's a real
-  // workout day (not "Daily Routine", which has no per-day prescriptions).
-  if(state.programmes.size !== 1) return null;
-  const only = Array.from(state.programmes)[0];
-  return only === "Daily Routine" ? null : only;
-}
-
-function render(){
-  // Any full re-render destroys existing card DOM nodes (search typing, filter
-  // changes, programme edits, etc.) - drop any stale reference to a swiped-open
-  // card so we don't hold onto (or try to animate) a detached element.
-  if(typeof swipeState !== 'undefined') swipeState.currentOpenCard = null;
-
-  if(builtWorkout){
-    resultCount.textContent = builtWorkout.items.length + ' exercises in this workout';
-    activeFilterLabel.textContent = builtWorkout.day.replace(/ \(.*\)/,'') + ' · time-boxed';
-    grid.style.display = 'grid';
-    emptyState.style.display = 'none';
-    grid.innerHTML = builtWorkout.items.map(e => cardHtml(e, '', builtWorkout.day)).join('');
-    return;
-  }
-  const list = getFiltered();
-  resultCount.textContent = list.length + (list.length === 1 ? ' exercise' : ' exercises');
-  let labelBits = [];
-  if(state.group !== "All") labelBits.push(state.group);
-  if(state.sections.size) labelBits.push(Array.from(state.sections).join(', '));
-  activeFilterLabel.textContent = labelBits.join(' / ');
-
-  if(list.length === 0){
-    grid.style.display = 'none';
-    emptyState.style.display = 'block';
-    emptyText.textContent = state.query
-      ? `Nothing matches "${state.query}". Try a shorter term or clear the filters.`
-      : 'Nothing in this section yet. Try a different filter.';
-    return;
-  }
-  grid.style.display = 'grid';
-  emptyState.style.display = 'none';
-  const dayFilter = activeSingleDayFilter();
-  grid.innerHTML = list.map(e => cardHtml(e, state.query, dayFilter)).join('');
-}
-
-// ---------- Modal sheet helpers (used by swipe actions) ----------
-function showActionSheet(title, options, onSelect){
-  const overlay = document.createElement('div');
-  overlay.className = 'sheet-overlay';
-  overlay.innerHTML = `
-    <div class="sheet">
-      <div class="sheet-title">${escapeHtml(title)}</div>
-      <div class="sheet-options">
-        ${options.map((o,i) => `<button class="sheet-option" data-i="${i}">${escapeHtml(o.label)}</button>`).join('')}
-      </div>
-      <button class="sheet-cancel">Cancel</button>
-    </div>`;
-  document.body.appendChild(overlay);
-  overlay.querySelectorAll('.sheet-option').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const opt = options[parseInt(btn.dataset.i, 10)];
-      document.body.removeChild(overlay);
-      onSelect(opt.value);
-    });
-  });
-  overlay.querySelector('.sheet-cancel').addEventListener('click', () => document.body.removeChild(overlay));
-  overlay.addEventListener('click', (ev) => { if(ev.target === overlay) document.body.removeChild(overlay); });
-}
-
-const NAME_STOPWORDS = new Set(['or','and','the','a','with','to','of','on','in','for']);
-function nameTokens(name){
-  return name.toLowerCase().split(/[^a-z]+/).filter(t => t.length > 2 && !NAME_STOPWORDS.has(t));
-}
-
-function showExercisePicker(title, original, onSelect){
-  const excludeName = original.exercise;
-  const originalTokens = new Set(nameTokens(original.exercise));
-  const overlay = document.createElement('div');
-  overlay.className = 'sheet-overlay';
-  overlay.innerHTML = `
-    <div class="sheet">
-      <div class="sheet-title">${escapeHtml(title)}</div>
-      <input type="text" class="sheet-search" placeholder="Search exercises…">
-      <div class="sheet-options sheet-scroll" id="sheetResults"></div>
-      <button class="sheet-cancel">Cancel</button>
-    </div>`;
-  document.body.appendChild(overlay);
-  const resultsEl = overlay.querySelector('#sheetResults');
-  const searchEl = overlay.querySelector('.sheet-search');
-
-  function relevanceScore(e){
-    let score = 0;
-    // Explicit curated substitute, when the data happens to name one.
-    if(original.variants && original.variants.toLowerCase().includes(e.exercise.toLowerCase())) score += 100;
-    // Same muscle group is the broad, always-available relevance signal.
-    if(e.muscleGroup === original.muscleGroup) score += 10;
-    // Shared name words catch close relatives (e.g. "Barbell Bench Press" and
-    // "Decline Bench Press" for "Bench Press") without needing curated data.
-    const shared = nameTokens(e.exercise).filter(t => originalTokens.has(t)).length;
-    score += shared * 3;
-    return score;
-  }
-
-  function renderResults(q){
-    const seen = new Set();
-    let list = DATA.filter(e => {
-      if(e.exercise === excludeName || seen.has(e.exercise)) return false;
-      if(q && !e.exercise.toLowerCase().includes(q.toLowerCase())) return false;
-      seen.add(e.exercise);
-      return true;
-    });
-    list = list
-      .map(e => ({ e, score: relevanceScore(e) }))
-      .sort((a, b) => b.score - a.score || a.e.exercise.localeCompare(b.e.exercise))
-      .slice(0, 40)
-      .map(x => x.e);
-    resultsEl.innerHTML = list.length ? list.map(e =>
-      `<button class="sheet-option" data-name="${escapeHtml(e.exercise)}">${escapeHtml(e.exercise)}<span class="sheet-sub">${escapeHtml(e.muscleGroup)}</span></button>`
-    ).join('') : '<div class="sheet-empty">No matches</div>';
-    resultsEl.querySelectorAll('.sheet-option').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.body.removeChild(overlay);
-        onSelect(btn.dataset.name);
-      });
-    });
-  }
-  renderResults('');
-  searchEl.addEventListener('input', () => renderResults(searchEl.value));
-  overlay.querySelector('.sheet-cancel').addEventListener('click', () => document.body.removeChild(overlay));
-}
-
-// ---------- Swipe actions: add / remove / switch programme membership ----------
-function handleSwipeAction(action, entry){
-  closeAllSwipes();
-  const myTags = effectiveDayTags(entry).filter(t => t !== "Daily Routine");
-
-  if(action === 'add'){
-    const options = allProgrammes().filter(p => !myTags.includes(p)).map(p => ({label: p, value: p}));
-    options.push({label: '+ New programme…', value: '__new__'});
-    showActionSheet(`Add "${entry.exercise}" to…`, options, (choice) => {
-      let day = choice;
-      if(choice === '__new__'){
-        const name = prompt('New programme name:');
-        if(!name || !name.trim()) return;
-        if(!createProgramme(name)){ alert('That name is empty or already exists.'); return; }
-        renderWbDays();
-        day = name.trim();
-      }
-      showActionSheet('Role in this programme', [
-        {label: 'Primary', value: 'Primary'},
-        {label: 'Secondary', value: 'Secondary'},
-        {label: 'Isolation', value: 'Isolation'},
-        {label: 'Core', value: 'Core'},
-      ], (category) => {
-        addToProgramme(entry.exercise, day, category);
-        renderProgrammeChips();
-        render();
-      });
-    });
-  } else if(action === 'remove'){
-    if(myTags.length === 0){ alert(`"${entry.exercise}" isn't currently in a programme.`); return; }
-    if(myTags.length === 1){
-      removeFromProgramme(entry.exercise, myTags[0]);
-      renderProgrammeChips();
-      render();
-    } else {
-      showActionSheet(`Remove "${entry.exercise}" from…`, myTags.map(t => ({label: t, value: t})), (day) => {
-        removeFromProgramme(entry.exercise, day);
-        renderProgrammeChips();
-        render();
-      });
-    }
-  } else if(action === 'switch'){
-    if(myTags.length === 0){ alert(`"${entry.exercise}" isn't currently in a programme to switch within.`); return; }
-    const pickDay = (day) => {
-      const category = categoryForDay(entry, day);
-      showExercisePicker(`Replace "${entry.exercise}" with…`, entry, (newName) => {
-        removeFromProgramme(entry.exercise, day);
-        addToProgramme(newName, day, category);
-        renderProgrammeChips();
-        render();
-      });
-    };
-    if(myTags.length === 1) pickDay(myTags[0]);
-    else showActionSheet('Switch within which programme?', myTags.map(t => ({label: t, value: t})), pickDay);
-  }
-}
-
-// ---------- Swipe gesture (touch) ----------
-const SWIPE_REVEAL = 198; // must match .card-actions-bg width in the CSS above - keep in sync
-let swipeState = { activeEl: null, startX: 0, startY: 0, dx: 0, startedOpen: false, currentOpenCard: null, dragging: false };
-
-function closeAllSwipes(){
-  grid.querySelectorAll('.card.swiped-open').forEach(c => {
-    c.style.transform = 'translateX(0)';
-    c.classList.remove('swiped-open');
-  });
-  swipeState.currentOpenCard = null;
-}
-
-grid.addEventListener('touchstart', (ev) => {
-  const cardEl = ev.target.closest('.card-swipe .card');
-  if(!cardEl) return;
-  if(swipeState.currentOpenCard && swipeState.currentOpenCard !== cardEl){
-    swipeState.currentOpenCard.style.transform = 'translateX(0)';
-    swipeState.currentOpenCard.classList.remove('swiped-open');
-    swipeState.currentOpenCard = null;
-  }
-  const t = ev.touches[0];
-  swipeState.activeEl = cardEl;
-  swipeState.startX = t.clientX;
-  swipeState.startY = t.clientY;
-  swipeState.dx = 0;
-  swipeState.dragging = false;
-  swipeState.startedOpen = cardEl.classList.contains('swiped-open');
-}, {passive: true});
-
-grid.addEventListener('touchmove', (ev) => {
-  if(!swipeState.activeEl) return;
-  const t = ev.touches[0];
-  const dx = t.clientX - swipeState.startX;
-  const dy = t.clientY - swipeState.startY;
-  if(!swipeState.dragging && Math.abs(dy) > Math.abs(dx)) return; // vertical scroll, let it through
-  swipeState.dragging = true;
-  const base = swipeState.startedOpen ? -SWIPE_REVEAL : 0;
-  let newX = base + dx;
-  newX = Math.max(-SWIPE_REVEAL, Math.min(0, newX));
-  swipeState.dx = newX;
-  swipeState.activeEl.style.transform = `translateX(${newX}px)`;
-}, {passive: true});
-
-grid.addEventListener('touchend', () => {
-  if(!swipeState.activeEl) return;
-  if(swipeState.dragging){
-    const shouldOpen = swipeState.dx < -SWIPE_REVEAL / 2;
-    swipeState.activeEl.style.transform = shouldOpen ? `translateX(-${SWIPE_REVEAL}px)` : 'translateX(0)';
-    swipeState.activeEl.classList.toggle('swiped-open', shouldOpen);
-    swipeState.currentOpenCard = shouldOpen ? swipeState.activeEl : null;
-  }
-  swipeState.activeEl = null;
-});
-
-grid.addEventListener('click', (ev) => {
-  const actionBtn = ev.target.closest('[data-swipe-action]');
-  if(actionBtn){
-    ev.preventDefault();
-    const id = parseInt(actionBtn.dataset.id, 10);
-    const entry = DATA.find(x => x.id === id);
-    if(entry) handleSwipeAction(actionBtn.dataset.swipeAction, entry);
-    return;
-  }
-  const openCard = ev.target.closest('.card.swiped-open');
-  if(openCard){
-    ev.preventDefault();
-    ev.stopPropagation();
-    openCard.style.transform = 'translateX(0)';
-    openCard.classList.remove('swiped-open');
-    swipeState.currentOpenCard = null;
-    return;
-  }
-}, true); // capture phase so this runs before the toggle/log handler below
-
-grid.addEventListener('click', (ev) => {
-  const toggleBtn = ev.target.closest('[data-action="toggle"]');
-  if(toggleBtn){
-
-    const card = toggleBtn.closest('.card');
-    card.classList.toggle('expanded');
-    const label = toggleBtn.querySelector('.toggle-label');
-    label.textContent = card.classList.contains('expanded') ? 'Hide cues & watch-outs' : 'Show cues & watch-outs';
-    return;
-  }
-  const logBtn = ev.target.closest('[data-action="log"]');
-  if(logBtn){
-    const row = logBtn.closest('.log-row');
-    const exKey = row.dataset.logFor;
-    const wInput = row.querySelector('.log-weight');
-    const rInput = row.querySelector('.log-reps');
-    const weight = parseFloat(wInput.value);
-    const reps = parseInt(rInput.value, 10);
-    if(!weight || weight <= 0 || !reps || reps <= 0){
-      wInput.focus();
-      return;
-    }
-    // find the actual exercise name from data (exKey is normalized)
-    const match = DATA.find(x => normEx(x.exercise) === exKey);
-    setLast(match ? match.exercise : exKey, weight, reps);
-    const entry = getLast(match ? match.exercise : exKey);
-    // update every visible card for this exercise
-    document.querySelectorAll(`.log-row[data-log-for="${CSS.escape(exKey)}"]`).forEach(r => {
-      r.querySelector('.log-last').outerHTML = formatLast(entry);
-      r.querySelector('.log-weight').value = '';
-      r.querySelector('.log-reps').value = '';
-    });
-    logBtn.classList.add('saved');
-    logBtn.textContent = 'Logged';
-    setTimeout(() => { logBtn.classList.remove('saved'); logBtn.textContent = 'Log'; }, 1200);
-    return;
-  }
-});
-
-grid.addEventListener('keydown', (ev) => {
-  if(ev.key === 'Enter' && (ev.target.classList.contains('log-weight') || ev.target.classList.contains('log-reps'))){
-    const row = ev.target.closest('.log-row');
-    row.querySelector('[data-action="log"]').click();
-  }
-});
-
-searchInput.addEventListener('input', (ev) => {
-  state.query = ev.target.value.trim();
-  clearBtn.classList.toggle('show', !!state.query);
-  render();
-});
-clearBtn.addEventListener('click', () => {
-  state.query = '';
-  searchInput.value = '';
-  clearBtn.classList.remove('show');
-  searchInput.focus();
-  render();
-});
-
-renderGroupChips();
-renderSectionChips();
-renderProgrammeChips();
-renderEquipmentChip();
-renderSettingsRow();
-render();
-
-// ---------- Backup / restore ----------
-const backupBtn = document.getElementById('backupBtn');
-const restoreBtn = document.getElementById('restoreBtn');
-const restoreFile = document.getElementById('restoreFile');
-const backupMsg = document.getElementById('backupMsg');
-
-function flashBackupMsg(text){
-  backupMsg.textContent = text;
-  setTimeout(() => { backupMsg.textContent = ''; }, 3500);
-}
-
-backupBtn.addEventListener('click', () => {
-  const logCount = Object.keys(LOGS).length;
-  const programmeEditCount = Object.keys(programmeOverlay.added).length
-    + Object.keys(programmeOverlay.removed).length
-    + programmeOverlay.customProgrammes.length;
-  if(logCount === 0 && programmeEditCount === 0){
-    flashBackupMsg('Nothing to back up yet');
-    return;
-  }
-  const payload = {
-    version: 2,
-    logs: LOGS,
-    programmeOverlay: programmeOverlay
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  const stamp = new Date().toISOString().slice(0,10);
-  a.href = url;
-  a.download = `workout-library-backup-${stamp}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  markBackedUp();
-  flashBackupMsg(`Saved ${logCount} logged exercise${logCount===1?'':'s'} + ${programmeEditCount} programme edit${programmeEditCount===1?'':'s'}`);
-});
-
-restoreBtn.addEventListener('click', () => restoreFile.click());
-
-restoreFile.addEventListener('change', (ev) => {
-  const file = ev.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const imported = JSON.parse(reader.result);
-      if(typeof imported !== 'object' || imported === null) throw new Error('bad format');
-
-      let restoredLogs = 0, restoredEdits = 0;
-
-      if(imported.version === 2 && imported.logs && imported.programmeOverlay){
-        // Current combined backup format.
-        Object.assign(LOGS, imported.logs);
-        saveLogs(LOGS);
-        restoredLogs = Object.keys(imported.logs).length;
-
-        const po = imported.programmeOverlay;
-        (po.customProgrammes||[]).forEach(name => { if(!programmeOverlay.customProgrammes.includes(name)) programmeOverlay.customProgrammes.push(name); });
-        Object.keys(po.added||{}).forEach(day => {
-          if(!programmeOverlay.added[day]) programmeOverlay.added[day] = {};
-          Object.assign(programmeOverlay.added[day], po.added[day]);
-        });
-        Object.keys(po.removed||{}).forEach(day => {
-          if(!programmeOverlay.removed[day]) programmeOverlay.removed[day] = [];
-          (po.removed[day]||[]).forEach(n => { if(!programmeOverlay.removed[day].includes(n)) programmeOverlay.removed[day].push(n); });
-        });
-        saveProgrammeOverlay();
-        restoredEdits = Object.keys(po.added||{}).length + Object.keys(po.removed||{}).length + (po.customProgrammes||[]).length;
-      } else {
-        // Older backup format: a flat object that IS the logs dict.
-        Object.assign(LOGS, imported);
-        saveLogs(LOGS);
-        restoredLogs = Object.keys(imported).length;
-      }
-
-      renderProgrammeChips();
-      renderWbDays();
-      render();
-      markBackedUp();
-      flashBackupMsg(`Restored ${restoredLogs} exercise${restoredLogs===1?'':'s'}${restoredEdits ? ` + ${restoredEdits} programme edit${restoredEdits===1?'':'s'}` : ''}`);
-    } catch(e) {
-      flashBackupMsg('That file didn\'t look like a backup');
-    }
-  };
-  reader.readAsText(file);
-  restoreFile.value = '';
-});
-
-renderBackupReminder();
-
 
 // ---------- Rest timer ----------
 const RT = { end: 0, total: 0, label: '', tick: null, done: false, ctx: null, wake: null };
@@ -2476,7 +1289,6 @@ document.addEventListener('visibilitychange', () => {
 const guideOverlay = document.getElementById('guideOverlay');
 function guideOpen(){ guideOverlay.classList.add('on'); guideOverlay.scrollTop = 0; document.body.style.overflow = 'hidden'; }
 function guideClose(){ guideOverlay.classList.remove('on'); document.body.style.overflow = ''; }
-document.getElementById('guideBtn').addEventListener('click', guideOpen);
 document.getElementById('guideClose').addEventListener('click', guideClose);
 document.addEventListener('keydown', (ev) => { if(ev.key === 'Escape' && guideOverlay.classList.contains('on')) guideClose(); });
 
@@ -2494,6 +1306,752 @@ document.addEventListener('keydown', (ev) => { if(ev.key === 'Escape' && guideOv
     bar.classList.add('on');
     bar.addEventListener('click', () => location.reload());
   });
+})();
+
+// ============================================================
+// Workout Library app: tabs, library, schedule, today, quick build
+// ============================================================
+const KNOWN_MUSCLE_GROUPS = ["Chest","Back","Shoulders","Quads","Hamstrings & Glutes","Calves","Biceps","Triceps","Core"];
+function normalizeExercise(e){
+  e.gymVariant = e.gymVariant || ''; e.homeVariant = e.homeVariant || ''; e.variants = e.variants || '';
+  e.execution = e.execution || ''; e.watchouts = e.watchouts || ''; e.setsReps = e.setsReps || ''; e.rest = e.rest || '';
+  e.dailyOrder = e.dailyOrder || null; e.noEquipment = !!e.noEquipment; e.contexts = Array.isArray(e.contexts) ? e.contexts : [];
+  if(!e.muscleGroup){
+    const ml = e.contexts.find(c => c.sectionGroup === "Muscle Library" && KNOWN_MUSCLE_GROUPS.includes(c.section));
+    if(ml) e.muscleGroup = ml.section;
+    else if(e.contexts.some(c => c.sectionGroup === "Mobility & Recovery")) e.muscleGroup = "Mobility & Recovery";
+    else e.muscleGroup = "Core";
+  }
+  const m = e.setsReps.match(/^\s*(\d+)\s*[x×]/);
+  e.sets = m ? parseInt(m[1], 10) : 3;
+  e.restSec = e.rest ? parseRestSec(e.rest) : 60;
+  return e;
+}
+DATA.forEach(normalizeExercise);
+const EX = {}; DATA.forEach(e => { EX[e.exercise] = e; });
+
+const MUSCLES = ['Chest','Back','Shoulders','Quads','Hamstrings & Glutes','Calves','Biceps','Triceps','Core','Mobility & Recovery'];
+const TYPES = ['Compound lifts','Isolation','Bodyweight','Core','Stretching','Mobility drills','Lower back recovery'];
+const TYPE_ORDER = {'Compound lifts':0,'Bodyweight':1,'Isolation':2,'Core':3,'Mobility drills':4,'Stretching':5,'Lower back recovery':6};
+const TYPE_BLURB = {
+  'Compound lifts':'Big lifts that use several joints',
+  'Isolation':'Machines, cables and single-muscle work',
+  'Bodyweight':'Pull-ups, push-ups and similar',
+  'Core':'Planks, carries and trunk control',
+  'Stretching':'Hold a position to lengthen the muscle',
+  'Mobility drills':'Moving drills to warm up and open the joints',
+  'Lower back recovery':'Gentle back-friendly work'
+};
+const PLACES = [{id:'both',label:'Gym + home'},{id:'gym',label:'Gym'},{id:'home',label:'Home'}];
+const KEY = {goal:'rackref_goal_v1', place:'rackref_place_v1', sched:'rackref_schedule_v2', day:'rackref_today_v1',
+  hist:'rackref_history_v1', quick:'rackref_quick_v1', backup:'rackref_lastbackup_v1', dirty:'rackref_dirty_v1', tab:'rackref_tab_v1',
+  logs:'rackref_logs_v1', lh:'rackref_loghist_v1', overlay:'rackref_programme_overlay_v1'};
+const WEEKDAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const WEEKDAYS_LONG = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+// ---------- storage ----------
+function jget(k, def){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(err){ return def; } }
+function jset(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(err){} }
+function sget(k, allowed, def){ try { const v = localStorage.getItem(k); return allowed.indexOf(v) !== -1 ? v : def; } catch(err){ return def; } }
+function sset(k, v){ try { localStorage.setItem(k, v); } catch(err){} }
+function markDirty(){ jset(KEY.dirty, (jget(KEY.dirty, 0) || 0) + 1); }
+let LOGS = jget(KEY.logs, {});
+function normEx(n){ return n.trim().toLowerCase(); }
+function getLast(n){ return LOGS[normEx(n)] || null; }
+function setLast(n, weight, reps){
+  LOGS[normEx(n)] = {weight, reps, date: todayStr()}; jset(KEY.logs, LOGS);
+  const lh = jget(KEY.lh, {}), k = normEx(n);
+  (lh[k] = lh[k] || []).push({d: todayStr(), w: weight, r: reps});
+  jset(KEY.lh, lh); markDirty();
+}
+// seed history from the latest logs of older versions
+(function(){
+  const lh = jget(KEY.lh, {}); let ch = false;
+  Object.keys(LOGS).forEach(k => { if(!lh[k] || !lh[k].length){ lh[k] = [{d: LOGS[k].date || todayStr(), w: LOGS[k].weight, r: LOGS[k].reps}]; ch = true; } });
+  if(ch) jset(KEY.lh, lh);
+})();
+function e1rm(w, r){ return w * (1 + r / 30); }
+function bestPerDay(arr){
+  const m = {};
+  arr.forEach(x => { const v = e1rm(x.w, x.r); if(!m[x.d] || v > m[x.d].v) m[x.d] = {d: x.d, v, w: x.w, r: x.r}; });
+  return Object.keys(m).sort().map(k => m[k]);
+}
+function chartSvg(pts, big){
+  const W = big ? 340 : 110, H = big ? 120 : 34, pad = big ? 22 : 3;
+  const vs = pts.map(p => p.v), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+  const span = hi - lo || 1;
+  const xy = pts.map((p, i) => [pad + (pts.length === 1 ? (W - 2 * pad) / 2 : i * (W - 2 * pad) / (pts.length - 1)), H - pad - (p.v - lo) / span * (H - 2 * pad)]);
+  let g = '<polyline fill="none" stroke="#111" stroke-width="' + (big ? 2 : 1.5) + '" points="' + xy.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') + '"/>';
+  xy.forEach((q, i) => { g += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (big ? 3.5 : (i === xy.length - 1 ? 2.5 : 0)) + '" fill="' + (i === xy.length - 1 ? 'var(--accent)' : '#111') + '"/>'; });
+  if(big) g += '<text x="2" y="12" font-size="10" fill="#777">' + Math.round(hi) + ' kg</text><text x="2" y="' + (H - 4) + '" font-size="10" fill="#777">' + Math.round(lo) + ' kg</text>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + (big ? '100%' : W) + '" height="' + (big ? '' : H) + '" role="img" aria-label="Strength trend">' + g + '</svg>';
+}
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function weekdayIdx(){ return (new Date().getDay() + 6) % 7; }
+
+// ---------- goal and place ----------
+const S = {
+  tab: sget(KEY.tab, ['today','schedule','library','build','more'], 'today'),
+  goal: sget(KEY.goal, GG.goals.map(g => g.id), 'strength'),
+  place: sget(KEY.place, PLACES.map(p => p.id), 'both'),
+  lib: {mode:'muscle', group:null, q:''},
+  setup: {tpl:null, days:[]},
+  edit: null,
+  qb: {focus:'full', minutes:45, items:null},
+  open: new Set(), more: null
+};
+function goalLabel(){ const g = GG.goals.find(x => x.id === S.goal); return g ? g.label : ''; }
+function placeLabel(){ const p = PLACES.find(x => x.id === S.place); return p ? p.label : ''; }
+function ggRx(e){
+  if(e.rh || S.goal === 'strength') return null;
+  const r = (GG.rx[S.goal] || {})[e.lk];
+  if(!r) return null;
+  return {sets: r[0], setsReps: r[0] + ' x ' + r[1], rest: r[2], restSec: r[3]};
+}
+function placeOk(e){
+  if(S.place !== 'home') return true;
+  if(e.noEquipment) return true;
+  return !!(e.homeVariant && e.homeVariant.replace(/[—\s-]/g, ''));
+}
+function rxFor(e, item){
+  const g = ggRx(e);
+  if(g) return {setsReps: g.setsReps, rest: g.rest, sets: g.sets, restSec: g.restSec};
+  const sr = (item && item.sr) || e.setsReps;
+  const r = (item && item.r !== undefined) ? item.r : e.rest;
+  const m = sr.match(/^\s*(\d+)\s*[x×]/);
+  return {setsReps: sr, rest: r, sets: m ? parseInt(m[1], 10) : e.sets, restSec: r ? parseRestSec(r) : e.restSec};
+}
+function isGentle(e){ return e.type === 'Stretching' || e.type === 'Mobility drills' || e.rh; }
+function estSec(e, item){
+  const x = rxFor(e, item);
+  if(isGentle(e)) return 45 + x.sets * 40;
+  const cap = e.lk === 'heavy' ? 120 : 60;
+  return 90 + x.sets * (40 + Math.min(x.restSec, cap));
+}
+function sessionMinutes(items){
+  let s = 0;
+  items.forEach(it => { const e = EX[it.n]; if(e) s += estSec(e, it); });
+  return Math.round(s / 60);
+}
+function mobilityList(){ return DATA.filter(e => e.dailyOrder).sort((a, b) => a.dailyOrder - b.dailyOrder); }
+
+// ---------- html helpers ----------
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function hl(text, q){
+  const t = esc(text);
+  if(!q) return t;
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+  return t.replace(re, '<mark>$1</mark>');
+}
+function chev(){ return '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>'; }
+const ICON = {
+  today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16 9.5"/></svg>',
+  schedule:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/></svg>',
+  library:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/></svg>',
+  build:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><polyline points="12 9.5 12 13.5 15 15"/><line x1="9.5" y1="2.5" x2="14.5" y2="2.5"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>'
+};
+const TABS = [['today','Today'],['schedule','Schedule'],['library','Library'],['build','Quick build'],['more','More']];
+
+// ---------- cards ----------
+function demoLink(e){
+  const link = LINKS[e.exercise];
+  if(!link) return '';
+  const label = link.approx ? 'View closest demo' : (link.other ? 'View demo (other site)' : 'View demo');
+  return '<a class="diagram-link' + ((link.approx || link.other) ? ' fallback' : '') + '" href="' + esc(link.url) + '" target="_blank" rel="noopener">' +
+    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> ' + label + '</a>';
+}
+function loadText(e){
+  let t = e.rh ? GG.rehab : ((GG.load[S.goal] || {})[e.lk] || '');
+  if(e.sf && !e.rh) t = GG.safety[e.sf] + t;
+  return t;
+}
+function nextHint(e, item){
+  if(['heavy','mod','facepull','bandpull'].indexOf(e.lk) === -1 && e.type !== 'Isolation') return '';
+  if(e.lk === 'bw' || e.lk === 'hold' || e.lk === 'stretch' || e.lk === 'dyn' || e.rh) return '';
+  const last = getLast(e.exercise);
+  if(!last) return '';
+  const x = rxFor(e, item);
+  const m = (x.setsReps || '').match(/(\d+)\s*[-\u2013]\s*(\d+)/);
+  if(!m) return '';
+  const lo = +m[1], hi = +m[2];
+  const step = (e.lk === 'heavy' && (e.muscleGroup === 'Quads' || e.muscleGroup === 'Hamstrings & Glutes')) ? 5 : (e.type === 'Isolation' ? 1 : 2.5);
+  if(last.reps >= hi) return 'Next time: try <b>' + (+last.weight + step) + ' kg</b> and aim for ' + lo + ' reps.';
+  return 'Next time: stay at <b>' + last.weight + ' kg</b> and aim for ' + Math.min(hi, +last.reps + 1) + ' reps.';
+}
+function logRowHtml(e, item){
+  const last = getLast(e.exercise);
+  const lastHtml = last ? '<span class="log-last">Last: <b>' + esc(last.weight) + ' kg</b> × <b>' + esc(last.reps) + '</b></span>' : '<span class="log-last empty">No weight logged yet</span>';
+  return '<div class="log-row" data-log-for="' + esc(normEx(e.exercise)) + '">' + lastHtml +
+    '<div class="log-inputs"><input type="number" inputmode="decimal" class="log-weight" placeholder="kg" min="0" step="0.5" aria-label="Weight in kg">' +
+    '<span class="x">&times;</span><input type="number" inputmode="numeric" class="log-reps" placeholder="reps" min="0" step="1" aria-label="Reps">' +
+    '<button class="log-save" data-act="log" data-name="' + esc(e.exercise) + '">Log</button></div>' +
+    (nextHint(e, item) ? '<div class="next-hint">' + nextHint(e, item) + '</div>' : '') + '</div>';
+}
+function cardHtml(e, o){
+  o = o || {};
+  const q = o.q || '', mode = o.mode || 'lib';
+  const x = rxFor(e, o.item);
+  const key = mode + '|' + e.exercise;
+  const open = S.open.has(key);
+  const restPill = x.rest ? '<button type="button" class="pill rest-pill" data-rest="' + esc(x.rest) + '" data-rest-name="' + esc(e.exercise) + '" aria-label="Start rest timer, ' + esc(x.rest) + '">▶ Rest ' + esc(x.rest) + '</button>' : '';
+  const effort = (!e.rh && GG.effortKeys.indexOf(e.lk) !== -1) ? '<span class="pill">' + esc(GG.effort[S.goal]) + '</span>' : '';
+  const tempo = GG.tempo[e.tk] || '';
+  const load = loadText(e);
+  const badge = e.rh ? 'Recovery exercise' : goalLabel();
+  const gymHome = (e.gymVariant || e.homeVariant) ? (S.place !== 'home' ? '<div class="variant-line"><b>Gym:</b> ' + hl(e.gymVariant || '—', q) + '</div>' : '') +
+    (S.place !== 'gym' ? '<div class="variant-line"><b>Home:</b> ' + hl(e.homeVariant || '—', q) + '</div>' : '') : '';
+  const details = '<div class="details">' + demoLink(e) + gymHome +
+    (e.variants ? '<div class="variant-line"><b>Variants:</b> ' + hl(e.variants, q) + '</div>' : '') +
+    '<h4>Execution</h4><p>' + hl(e.execution || '—', q) + '</p>' +
+    (tempo ? '<h4>Tempo &amp; breathing</h4><p>' + esc(tempo) + '</p>' : '') +
+    (load ? '<h4>Load &amp; progression<span class="goal-badge">' + esc(badge) + '</span></h4><p>' + esc(load) + '</p>' : '') +
+    '<div class="watchout"><h4>Watch-outs</h4><p>' + hl(e.watchouts || '—', q) + '</p></div>' +
+    (e.rehab ? '<div class="watchout"><h4>Lower back recovery version</h4><p>' + esc(e.rehab) + '</p></div>' : '') +
+    (mode === 'lib' ? logRowHtml(e, null) + '<button class="add-plan" data-act="add-to" data-name="' + esc(e.exercise) + '">+ Add to a schedule session</button>' : '') +
+    '</div>';
+  const chk = mode === 'sess' ? '<button class="chk' + (o.done ? ' on' : '') + '" data-act="done" data-name="' + esc(e.exercise) + '" aria-pressed="' + (o.done ? 'true' : 'false') + '" aria-label="Mark done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"/></svg></button>' : '';
+  return '<article class="card' + (open ? ' expanded' : '') + (o.done ? ' is-done' : '') + '" data-key="' + esc(key) + '">' +
+    '<div class="card-top">' + chk + '<div class="card-top-text"><div class="card-section">' + esc(e.muscleGroup) + (e.type ? ' · ' + esc(e.type) : '') + (o.item && o.item.m ? ' · <span class="main-tag">Main lift</span>' : '') + '</div>' +
+    '<h3 class="card-name">' + hl(e.exercise, q) + '</h3></div></div>' +
+    '<div class="meta-row"><span class="pill strong">' + esc(x.setsReps || '—') + '</span>' + restPill + effort + '</div>' +
+    (mode === 'sess' ? logRowHtml(e, o.item) : '') +
+    '<button class="toggle-btn" data-act="toggle"><span class="toggle-label">' + (open ? 'Hide' : 'Show') + ' cues &amp; details</span>' + chev() + '</button>' +
+    details + '</article>';
+}
+
+// ---------- schedule model ----------
+function getSched(){ return jget(KEY.sched, null); }
+function saveSched(sc){ jset(KEY.sched, sc); markDirty(); }
+function asItem(x){ return typeof x === 'string' ? {n: x} : x; }
+const MAIN_DEFAULT = ['Back Squat','Bench Press','Romanian Deadlift','Conventional Deadlift','Barbell or Dumbbell Overhead Press','Barbell or Dumbbell Row','Barbell or Trap-Bar Deadlift','Hip Thrust / Glute Bridge','Leg Press','Lat Pulldown','Pull-Up / Assisted Pull-Up or Lat Pulldown','Dumbbell Bench Press'];
+const CYCLE = 6;
+function weekInfo(sc){
+  if(!sc.start){ sc.start = todayStr(); saveSched(sc); }
+  const a = new Date(sc.start + 'T00:00:00'), b = new Date(todayStr() + 'T00:00:00');
+  const week = Math.max(1, Math.floor(Math.round((b - a) / 86400000) / 7) + 1);
+  const cycle = Math.floor((week - 1) / CYCLE);
+  return {week, cycle, deload: week % CYCLE === 0, rotDue: cycle >= 1 && (sc.rot || 0) < cycle};
+}
+function isMain(it){ return !!asItem(it).m; }
+function createSched(tplId, weekdays){
+  const t = TEMPLATES.find(x => x.id === tplId);
+  const wd = weekdays.slice().sort((a, b) => a - b);
+  let sessions;
+  if(t.sessions.length){
+    sessions = t.sessions.map(s => ({name: s.name, items: s.items.map(i => { const o = Object.assign({}, asItem(i)); if(MAIN_DEFAULT.includes(o.n)) o.m = 1; return o; })}));
+  } else {
+    sessions = wd.map((_, i) => ({name: 'Session ' + 'ABCDEFG'[i], items: []}));
+  }
+  const days = WEEKDAYS.map(() => ({s: null, mob: false}));
+  wd.forEach((w, i) => { days[w].s = i; });
+  saveSched({tpl: tplId, sessions, days, start: todayStr(), rot: 0});
+}
+
+// ---------- today state ----------
+function dayState(){
+  const st = jget(KEY.day, null);
+  if(st && st.date === todayStr()) return st;
+  return {date: todayStr(), key: null, done: [], mobDone: [], finished: false};
+}
+function saveDay(st){ jset(KEY.day, st); }
+function resolveSession(st){
+  const sc = getSched();
+  const w = weekdayIdx();
+  let key = st.key;
+  if(!key && sc){
+    const d = sc.days[w];
+    if(d && d.s != null) key = 's' + d.s;
+    else if(d && d.mob) key = 'm';
+  }
+  if(!key) return null;
+  const mobToday = !!(sc && sc.days[w] && sc.days[w].mob);
+  if(key === 'm') return {key, title: 'Daily mobility', items: [], mob: true};
+  if(key === 'q'){
+    const qk = jget(KEY.quick, null);
+    if(!qk || qk.date !== todayStr()) return null;
+    return {key, title: 'Quick workout', items: qk.items.map(asItem), mob: false};
+  }
+  const i = parseInt(key.slice(1), 10);
+  if(!sc || !sc.sessions[i]) return null;
+  return {key, title: sc.sessions[i].name, items: sc.sessions[i].items.map(asItem), mob: mobToday};
+}
+
+// ---------- views ----------
+const appEl = document.getElementById('app');
+function banner(){
+  const dirty = jget(KEY.dirty, 0), last = jget(KEY.backup, null);
+  const logs = Object.keys(LOGS).length;
+  if(!dirty || (!logs && !getSched())) return '';
+  const old = !last || (Date.now() - new Date(last).getTime() > 14 * 86400000);
+  if(!(dirty >= 8 || old)) return '';
+  return '<div class="note-bar">You have changes that are not backed up. <button class="linkbtn" data-act="goto" data-tab="more">Back up now</button></div>';
+}
+function viewToday(){
+  const st = dayState();
+  const sc = getSched();
+  const d = new Date();
+  const head = '<div class="view-head"><div class="kicker">' + WEEKDAYS_LONG[weekdayIdx()] + ' ' + d.getDate() + ' ' + d.toLocaleString('en-GB', {month: 'long'}) + '</div>';
+  const sess = resolveSession(st);
+  if(!sess){
+    let next = '';
+    if(sc){
+      for(let k = 1; k <= 7; k++){
+        const w = (weekdayIdx() + k) % 7, dd = sc.days[w];
+        if(dd && dd.s != null){ next = '<p class="lede">Next session: <b>' + WEEKDAYS_LONG[w] + '</b>, ' + esc(sc.sessions[dd.s].name) + '.</p>'; break; }
+      }
+    }
+    return head + '<h2 class="view-title">' + (sc ? 'Rest day' : 'Welcome') + '</h2></div>' + banner() +
+      (sc ? next + '<p class="lede">Recovery is part of the plan. You can still train if you want to.</p>' :
+        '<p class="lede">Set up your week to get a guided session here every training day. Or build a one-off workout by time.</p>') +
+      '<div class="btn-stack">' +
+      (sc ? '<button class="btn" data-act="sess-pick">Start a session anyway</button>' : '<button class="btn" data-act="goto" data-tab="schedule">Set up my week</button>') +
+      '<button class="btn ghost" data-act="goto" data-tab="build">Quick build by time</button></div>';
+  }
+  const doneSet = new Set(st.done);
+  const total = sess.items.length;
+  const doneN = sess.items.filter(i => doneSet.has(i.n)).length;
+  let h = head + '<h2 class="view-title">' + esc(sess.title) + '</h2>' +
+    '<p class="lede sm">' + total + ' exercises, about ' + sessionMinutes(sess.items) + ' min · ' + esc(goalLabel()) + ' · ' + esc(placeLabel()) + '</p></div>' + banner();
+  if(total){
+    h += '<div class="progress"><div class="bar"><i style="width:' + Math.round(doneN / total * 100) + '%"></i></div><span>' + doneN + ' of ' + total + ' done</span></div>';
+  }
+  if(sc){ const wi = weekInfo(sc); if(wi.deload) h += '<div class="note-bar">Week ' + wi.week + ' is a <b>deload week</b>. Do about half the sets and keep the weights. Stop every set with 3 or more reps left.</div>'; }
+  if(st.finished) h += '<div class="note-bar ok">Workout complete. Well done. <button class="linkbtn" data-act="unfinish">Undo</button></div>';
+  sess.items.forEach(it => {
+    const e = EX[it.n];
+    if(e) h += cardHtml(e, {mode: 'sess', item: it, done: doneSet.has(it.n)});
+  });
+  if(sess.mob){
+    const mset = new Set(st.mobDone);
+    const list = mobilityList();
+    h += '<section class="mob-block"><h3 class="sec-title">Daily mobility <span>' + list.filter(e => mset.has(e.exercise)).length + ' of ' + list.length + '</span></h3>';
+    list.forEach(e => {
+      const x = rxFor(e);
+      h += '<div class="mob-row' + (mset.has(e.exercise) ? ' on' : '') + '"><button class="chk' + (mset.has(e.exercise) ? ' on' : '') + '" data-act="mdone" data-name="' + esc(e.exercise) + '" aria-pressed="' + mset.has(e.exercise) + '" aria-label="Mark done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"/></svg></button>' +
+        '<div class="mob-text"><div class="mob-name">' + esc(e.exercise) + '</div><div class="mob-sub">' + esc(x.setsReps) + '</div></div>' +
+        '<button class="mini" data-act="mob-info" data-name="' + esc(e.exercise) + '">How</button></div>';
+    });
+    h += '</section>';
+  }
+  if(total && !st.finished) h += '<button class="btn wide" data-act="finish"' + (doneN ? '' : ' disabled') + '>Finish workout</button>';
+  h += '<div class="btn-row"><button class="btn ghost" data-act="sess-pick">Choose a different session</button></div>';
+  return h;
+}
+
+function viewLibrary(){
+  const L = S.lib;
+  let h = '<div class="view-head"><h2 class="view-title">Library</h2></div>';
+  h += '<div class="searchbar lib-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
+    '<input id="libSearch" type="search" placeholder="Search exercises, cues, muscles..." autocomplete="off" value="' + esc(L.q) + '"></div>';
+  h += '<div id="libBody">' + libBody() + '</div>';
+  return h;
+}
+function libMatches(e, q){
+  const hay = [e.exercise, e.muscleGroup, e.type, e.execution, e.watchouts, e.gymVariant, e.homeVariant, e.variants].join(' ').toLowerCase();
+  return hay.includes(q.toLowerCase());
+}
+function libBody(){
+  const L = S.lib;
+  const pool = DATA.filter(placeOk);
+  if(L.q.trim()){
+    const res = pool.filter(e => libMatches(e, L.q.trim())).sort((a, b) => TYPE_ORDER[a.type] - TYPE_ORDER[b.type]);
+    return '<div class="results-line">' + res.length + ' result' + (res.length === 1 ? '' : 's') + '</div>' +
+      (res.length ? res.map(e => cardHtml(e, {q: L.q.trim(), mode: 'lib'})).join('') : '<p class="lede">Nothing found. Try a shorter word.</p>');
+  }
+  if(L.group){
+    const list = pool.filter(e => L.mode === 'muscle' ? e.muscleGroup === L.group : (L.group === 'Lower back recovery' ? (e.rh || e.rb) : (e.type === L.group && !e.rh))).sort((a, b) => TYPE_ORDER[a.type] - TYPE_ORDER[b.type]);
+    return '<button class="backlink" data-act="lib-back">&larr; All ' + (L.mode === 'muscle' ? 'muscle groups' : 'types') + '</button>' +
+      '<h3 class="sec-title big">' + esc(L.group) + ' <span>' + list.length + '</span></h3>' +
+      (L.mode === 'type' && TYPE_BLURB[L.group] ? '<p class="lede sm">' + esc(TYPE_BLURB[L.group]) + '.</p>' : '') +
+      list.map(e => cardHtml(e, {mode: 'lib'})).join('');
+  }
+  const names = L.mode === 'muscle' ? MUSCLES : TYPES;
+  const count = n => L.mode === 'muscle' ? pool.filter(e => e.muscleGroup === n).length : pool.filter(e => n === 'Lower back recovery' ? (e.rh || e.rb) : (e.type === n && !e.rh)).length;
+  return '<div class="seg lib-seg" role="tablist"><button class="chip' + (L.mode === 'muscle' ? ' active' : '') + '" data-act="lib-mode" data-mode="muscle">By muscle</button>' +
+    '<button class="chip' + (L.mode === 'type' ? ' active' : '') + '" data-act="lib-mode" data-mode="type">By type</button></div>' +
+    '<div class="tiles">' + names.map(n => '<button class="tile" data-act="lib-open" data-group="' + esc(n) + '"><span class="tile-name">' + esc(n) + '</span><span class="tile-count">' + count(n) + '</span>' +
+      (L.mode === 'type' ? '<span class="tile-sub">' + esc(TYPE_BLURB[n] || '') + '</span>' : '') + '</button>').join('') + '</div>';
+}
+
+function viewSchedule(){
+  const sc = getSched();
+  if(!sc) return viewSetup();
+  if(S.edit !== null && sc.sessions[S.edit]) return viewEditor(sc);
+  const wi = weekInfo(sc);
+  let h = '<div class="view-head"><div class="kicker">Week ' + wi.week + (wi.deload ? ' · deload' : ' · next deload week ' + ((wi.cycle + 1) * CYCLE)) + '</div><h2 class="view-title">My week</h2><p class="lede sm">Tap a day to change it. Estimates use your goal (' + esc(goalLabel()) + ').</p></div>' + (wi.rotDue ? rotationHtml(sc) : '');
+  h += '<div class="week">';
+  sc.days.forEach((d, w) => {
+    const s = d.s != null ? sc.sessions[d.s] : null;
+    h += '<div class="week-row' + (w === weekdayIdx() ? ' today' : '') + '"><button class="week-main" data-act="day-tap" data-w="' + w + '">' +
+      '<span class="wd">' + WEEKDAYS[w] + '</span><span class="wtext">' +
+      (s ? '<b>' + esc(s.name) + '</b><small>' + s.items.length + ' exercises, about ' + sessionMinutes(s.items.map(asItem)) + ' min</small>' : '<b class="rest">Rest</b>') +
+      '</span></button>' +
+      '<button class="chip small' + (d.mob ? ' active' : '') + '" data-act="mob-toggle" data-w="' + w + '" aria-pressed="' + !!d.mob + '">' + (d.mob ? '✓ ' : '+ ') + 'Mobility</button></div>';
+  });
+  h += '</div><h3 class="sec-title">Sessions</h3><div class="sess-list">';
+  sc.sessions.forEach((s, i) => {
+    h += '<button class="sess-card" data-act="edit-open" data-i="' + i + '"><span><b>' + esc(s.name) + '</b><small>' + s.items.map(asItem).map(it => it.n).slice(0, 3).join(', ') + (s.items.length > 3 ? '...' : '') + '</small></span><span class="go">Edit &rarr;</span></button>';
+  });
+  h += '</div><div class="btn-row"><button class="btn ghost" data-act="reset-sched">Change template</button></div>';
+  return h;
+}
+function rotCandidates(sc, name, cycle){
+  const e = EX[name];
+  const used = new Set(); sc.sessions.forEach(s => s.items.forEach(i => used.add(asItem(i).n)));
+  const list = DATA.filter(c => c.exercise !== name && !used.has(c.exercise) && !c.rh && !c.rb && !c.dailyOrder && c.muscleGroup === e.muscleGroup && c.type === e.type && placeOk(c) && c.lk === e.lk && !(rotCandidates.taken || []).includes(c.exercise) && c.exercise.split(' ').pop().toLowerCase() === name.split(' ').pop().toLowerCase());
+  if(!list.length) return null;
+  const pick = list[cycle % list.length].exercise;
+  (rotCandidates.taken = rotCandidates.taken || []).push(pick);
+  return pick;
+}
+function rotationHtml(sc){
+  const wi = weekInfo(sc);
+  let rows = ''; rotCandidates.taken = [];
+  sc.sessions.forEach((s, si) => s.items.forEach((it, ii) => {
+    it = asItem(it);
+    if(it.m || !EX[it.n]) return;
+    const cand = rotCandidates(sc, it.n, wi.cycle);
+    if(!cand) return;
+    rows += '<div class="rot-row"><div><small>' + esc(s.name) + '</small><b>' + esc(it.n) + '</b><span>&rarr; ' + esc(cand) + '</span></div><button class="mini" data-act="rot-swap" data-si="' + si + '" data-ii="' + ii + '" data-to="' + esc(cand) + '">Swap</button></div>';
+  }));
+  return '<div class="rot-card"><h3>Time to rotate accessories</h3><p>You have trained this plan for ' + (wi.cycle * CYCLE) + ' weeks. Your main lifts stay the same so you can measure progress. Swapping the accessories below keeps training fresh. Skip any you like.</p>' + rows +
+    '<button class="btn wide" data-act="rot-done">' + (rows ? 'Done, keep the rest' : 'Nothing to swap, dismiss') + '</button></div>';
+}
+function viewSetup(){
+  const su = S.setup;
+  let h = '<div class="view-head"><h2 class="view-title">Set up your week</h2><p class="lede sm">Pick a starting template, choose your training days, then edit anything you like afterwards.</p></div>';
+  h += '<h3 class="sec-title">1. Template</h3><div class="tpl-list">';
+  TEMPLATES.forEach(t => {
+    h += '<button class="tpl' + (su.tpl === t.id ? ' on' : '') + '" data-act="setup-tpl" data-id="' + t.id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.desc) + '</span>' +
+      (t.sessions.length ? '<small>' + t.sessions.map(s => esc(s.name)).join(' · ') + '</small>' : '') + '</button>';
+  });
+  h += '</div>';
+  if(su.tpl){
+    const t = TEMPLATES.find(x => x.id === su.tpl);
+    const need = t.days;
+    h += '<h3 class="sec-title">2. Training days ' + (need ? '<span>pick ' + need + '</span>' : '<span>pick 1 to 6</span>') + '</h3><div class="day-chips">';
+    WEEKDAYS.forEach((n, w) => { h += '<button class="chip' + (su.days.includes(w) ? ' active' : '') + '" data-act="setup-day" data-w="' + w + '">' + n + '</button>'; });
+    h += '</div>';
+    const ok = need ? su.days.length === need : (su.days.length >= 1 && su.days.length <= 6);
+    h += '<button class="btn wide" data-act="setup-create"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Create my week' : (need ? 'Pick ' + need + ' days (' + su.days.length + ' chosen)' : 'Pick at least 1 day')) + '</button>';
+  }
+  return h;
+}
+function viewEditor(sc){
+  const s = sc.sessions[S.edit];
+  const items = s.items.map(asItem);
+  let h = '<button class="backlink" data-act="edit-back">&larr; My week</button>' +
+    '<div class="view-head"><input id="sessName" class="name-input" value="' + esc(s.name) + '" maxlength="30" aria-label="Session name">' +
+    '<p class="lede sm">' + items.length + ' exercises, about ' + sessionMinutes(items) + ' min</p></div><div class="edit-list">';
+  items.forEach((it, i) => {
+    const e = EX[it.n];
+    if(!e) return;
+    const x = rxFor(e, it);
+    h += '<div class="edit-row"><div class="edit-main"><b>' + esc(e.exercise) + '</b><small>' + esc(x.setsReps) + (x.rest ? ' · rest ' + esc(x.rest) : '') + '</small></div>' +
+      '<div class="edit-btns"><button class="mini star' + (it.m ? ' on' : '') + '" data-act="edit-main" data-i="' + i + '" aria-pressed="' + !!it.m + '" aria-label="Main lift, keep fixed" title="Main lift: stays fixed when accessories rotate">\u2605</button>' +
+      '<button class="mini" data-act="edit-up" data-i="' + i + '" aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>&uarr;</button>' +
+      '<button class="mini" data-act="edit-down" data-i="' + i + '" aria-label="Move down"' + (i === items.length - 1 ? ' disabled' : '') + '>&darr;</button>' +
+      '<button class="mini danger" data-act="edit-del" data-i="' + i + '" aria-label="Remove">&times;</button></div></div>';
+  });
+  h += '</div><button class="btn wide" data-act="edit-add">+ Add exercise</button>' +
+    '<div class="btn-row"><button class="btn ghost" data-act="start-session" data-i="' + S.edit + '">Start this session now</button></div>';
+  return h;
+}
+
+const FOCUS = {
+  full: {label: 'Full body', groups: ['Quads','Back','Chest','Hamstrings & Glutes','Shoulders','Core']},
+  upper: {label: 'Upper body', groups: ['Chest','Back','Shoulders','Triceps','Biceps']},
+  lower: {label: 'Lower body', groups: ['Quads','Hamstrings & Glutes','Calves','Core']},
+  push: {label: 'Push', groups: ['Chest','Shoulders','Triceps']},
+  pull: {label: 'Pull', groups: ['Back','Biceps','Shoulders']},
+  core: {label: 'Core', groups: ['Core']},
+  mobility: {label: 'Mobility', groups: ['Mobility & Recovery'], mob: true}
+};
+function qbBuild(focus, minutes){
+  const f = FOCUS[focus];
+  const budget = minutes * 60;
+  const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const cands = {};
+  f.groups.forEach(g => {
+    let list = DATA.filter(e => e.muscleGroup === g && placeOk(e) && (f.mob ? (e.type === 'Stretching' || e.type === 'Mobility drills') : (!e.rh && !isGentle(e))));
+    list = shuffle(list).sort((a, b) => TYPE_ORDER[a.type] - TYPE_ORDER[b.type]);
+    cands[g] = list;
+  });
+  const picked = []; let total = 0;
+  for(let round = 0; round < 6; round++){
+    let added = false;
+    f.groups.forEach(g => {
+      const e = cands[g][round];
+      if(!e) return;
+      const t = estSec(e);
+      if(total + t <= budget){ picked.push(e); total += t; added = true; }
+    });
+    if(!added && round > 0) break;
+  }
+  picked.sort((a, b) => TYPE_ORDER[a.type] - TYPE_ORDER[b.type]);
+  return picked.map(e => ({n: e.exercise}));
+}
+function viewBuild(){
+  const q = S.qb;
+  let h = '<div class="view-head"><h2 class="view-title">Quick build</h2><p class="lede sm">A one-off workout that fits your time. It uses your goal (' + esc(goalLabel()) + ') and place (' + esc(placeLabel()) + ').</p></div>';
+  h += '<h3 class="sec-title">Focus</h3><div class="day-chips">' + Object.keys(FOCUS).map(k => '<button class="chip' + (q.focus === k ? ' active' : '') + '" data-act="qb-focus" data-k="' + k + '">' + FOCUS[k].label + '</button>').join('') + '</div>';
+  h += '<h3 class="sec-title">Time</h3><div class="day-chips">' + [20, 30, 45, 60, 75].map(m => '<button class="chip' + (q.minutes === m ? ' active' : '') + '" data-act="qb-min" data-m="' + m + '">' + m + ' min</button>').join('') + '</div>';
+  h += '<button class="btn wide" data-act="qb-build">' + (q.items ? 'Build again' : 'Build my workout') + '</button>';
+  if(q.items){
+    const mins = sessionMinutes(q.items);
+    h += '<h3 class="sec-title">Your workout <span>about ' + mins + ' min plus a 5 min warm-up</span></h3><div class="edit-list">';
+    q.items.forEach((it, i) => {
+      const e = EX[it.n], x = rxFor(e, it);
+      h += '<div class="edit-row"><div class="edit-main"><b>' + esc(e.exercise) + '</b><small>' + esc(x.setsReps) + (x.rest ? ' · rest ' + esc(x.rest) : '') + '</small></div><div class="edit-btns"><button class="mini danger" data-act="qb-del" data-i="' + i + '" aria-label="Remove">&times;</button></div></div>';
+    });
+    h += '</div><div class="btn-stack"><button class="btn" data-act="qb-start">Start this workout</button>' +
+      (getSched() ? '<button class="btn ghost" data-act="qb-save">Save as a session in my schedule</button>' : '') + '</div>';
+  }
+  return h;
+}
+
+function weekKey(dstr){
+  const d = new Date(dstr + 'T00:00:00'); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function viewProgress(){
+  const lh = jget(KEY.lh, {}), hist = jget(KEY.hist, {});
+  const days = Object.keys(hist).sort();
+  let h = '<button class="backlink" data-act="prog-back">&larr; More</button><div class="view-head"><h2 class="view-title">Progress</h2><p class="lede sm">Strength is shown as estimated one-rep max, which combines weight and reps into one number you can compare.</p></div>';
+  // consistency: last 8 weeks
+  const cur = new Date(); cur.setHours(0, 0, 0, 0); cur.setDate(cur.getDate() - ((cur.getDay() + 6) % 7));
+  const weeks = [];
+  for(let i = 7; i >= 0; i--){ const d = new Date(cur); d.setDate(d.getDate() - i * 7); weeks.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); }
+  const cnt = {}; days.forEach(d => { const k = weekKey(d); cnt[k] = (cnt[k] || 0) + 1; });
+  const mx = Math.max(3, ...weeks.map(k => cnt[k] || 0));
+  h += '<h3 class="sec-title">Workouts per week <span>' + days.length + ' finished in total</span></h3><div class="wk-bars">' +
+    weeks.map(k => '<div class="wk"><div class="wk-bar"><i style="height:' + Math.round((cnt[k] || 0) / mx * 100) + '%"></i></div><b>' + (cnt[k] || 0) + '</b></div>').join('') + '</div><div class="wk-axis"><span>8 weeks ago</span><span>this week</span></div>';
+  const names = Object.keys(lh).filter(k => lh[k].length).map(k => {
+    const ex = Object.keys(EX).find(n => normEx(n) === k);
+    return ex ? {n: ex, pts: bestPerDay(lh[k]), raw: lh[k]} : null;
+  }).filter(Boolean);
+  const main = new Set(MAIN_DEFAULT);
+  names.sort((a, b) => (main.has(b.n) - main.has(a.n)) || (b.pts.length - a.pts.length));
+  h += '<h3 class="sec-title">Your lifts <span>' + names.length + ' logged</span></h3>';
+  if(!names.length) h += '<p class="lede">Log a weight and reps on any card and it will show up here.</p>';
+  names.forEach(x => {
+    const first = x.pts[0], last = x.pts[x.pts.length - 1];
+    const ch = x.pts.length > 1 ? Math.round((last.v / first.v - 1) * 100) : null;
+    const open = S.open.has('prog|' + x.n);
+    h += '<div class="prog-row' + (open ? ' open' : '') + '"><button class="prog-main" data-act="prog-toggle" data-name="' + esc(x.n) + '"><span class="prog-text"><b>' + esc(x.n) + '</b><small>Latest ' + last.w + ' kg × ' + last.r + ' · est. 1RM ' + Math.round(last.v) + ' kg' + (ch !== null ? ' · ' + (ch >= 0 ? '+' : '') + ch + '%' : '') + '</small></span>' +
+      (x.pts.length > 1 ? chartSvg(x.pts, false) : '<span class="prog-one">1 log</span>') + '</button>';
+    if(open){
+      h += '<div class="prog-detail">' + (x.pts.length > 1 ? chartSvg(x.pts, true) : '<p class="lede sm">Log this lift on another day to see a trend.</p>') +
+        '<table class="prog-table"><tr><th>Date</th><th>Best set</th><th>Est. 1RM</th></tr>' +
+        x.pts.slice(-10).reverse().map(p => '<tr><td>' + esc(p.d) + '</td><td>' + p.w + ' kg × ' + p.r + '</td><td>' + Math.round(p.v) + ' kg</td></tr>').join('') + '</table></div>';
+    }
+    h += '</div>';
+  });
+  return h;
+}
+function viewMore(){
+  if(S.more === 'progress') return viewProgress();
+  const last = jget(KEY.backup, null), dirty = jget(KEY.dirty, 0);
+  const seg = (act, opts, cur) => '<div class="seg">' + opts.map(o => '<button class="chip' + (o.id === cur ? ' active' : '') + '" data-act="' + act + '" data-id="' + o.id + '">' + esc(o.label) + '</button>').join('') + '</div>';
+  return '<div class="view-head"><h2 class="view-title">More</h2></div>' +
+    '<button class="tile wide-tile" data-act="prog-open"><span class="tile-name">Progress</span><span class="tile-sub">Workouts per week and strength trend for every lift you log</span></button>' + '<h3 class="sec-title">Goal</h3>' + seg('goal', GG.goals, S.goal) + '<p class="goal-focus">' + esc(GG.focus[S.goal] || '') + '</p>' +
+    '<h3 class="sec-title">Where do you train?</h3>' + seg('place', PLACES, S.place) +
+    '<h3 class="sec-title">Your data</h3><p class="lede sm">' + (last ? 'Last backup: ' + esc(String(last).slice(0, 10)) + '. ' : 'You have not made a backup yet. ') + (dirty ? dirty + ' change' + (dirty === 1 ? '' : 's') + ' since then.' : 'No changes since then.') + '</p>' +
+    '<div class="btn-stack"><button class="btn" data-act="backup">Back up my data</button><button class="btn ghost" data-act="restore">Restore from backup</button></div><span class="flash" id="flash"></span>' +
+    '<h3 class="sec-title">Help</h3><div class="btn-stack"><button class="btn ghost" data-act="guide">Setup guide</button></div>' +
+    '<p class="foot">Know the lift. Do it <em>properly</em>. Not medical advice.</p>';
+}
+
+// ---------- render ----------
+function render(){
+  const scrollY = window.scrollY;
+  const views = {today: viewToday, schedule: viewSchedule, library: viewLibrary, build: viewBuild, more: viewMore};
+  appEl.innerHTML = views[S.tab]();
+  document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
+  document.getElementById('ctxChip').textContent = goalLabel() + ' · ' + placeLabel();
+  window.scrollTo(0, scrollY);
+}
+function go(tab){ S.tab = tab; S.more = null; sset(KEY.tab, tab); render(); window.scrollTo(0, 0); }
+function flash(msg){ const f = document.getElementById('flash'); if(f){ f.textContent = msg; setTimeout(() => { if(f) f.textContent = ''; }, 4000); } }
+function showSheet(title, options, onSelect){
+  const ov = document.createElement('div');
+  ov.className = 'sheet-overlay';
+  ov.innerHTML = '<div class="sheet"><div class="sheet-title">' + esc(title) + '</div><div class="sheet-options">' +
+    options.map((o, i) => '<button class="sheet-option" data-i="' + i + '">' + esc(o.label) + '</button>').join('') + '</div><button class="sheet-cancel">Cancel</button></div>';
+  document.body.appendChild(ov);
+  const close = () => { if(ov.parentNode) document.body.removeChild(ov); };
+  ov.querySelectorAll('.sheet-option').forEach(b => b.addEventListener('click', () => { const o = options[+b.dataset.i]; close(); onSelect(o.value); }));
+  ov.querySelector('.sheet-cancel').addEventListener('click', close);
+  ov.addEventListener('click', ev => { if(ev.target === ov) close(); });
+}
+function showPicker(onPick){
+  const ov = document.createElement('div');
+  ov.className = 'sheet-overlay picker';
+  ov.innerHTML = '<div class="sheet tall"><div class="sheet-title">Add exercise</div><input class="pick-search" type="search" placeholder="Search exercises" autocomplete="off">' +
+    '<div class="pick-list"></div><button class="sheet-cancel">Done</button></div>';
+  document.body.appendChild(ov);
+  const list = ov.querySelector('.pick-list'), inp = ov.querySelector('.pick-search');
+  const fill = () => {
+    const q = inp.value.trim().toLowerCase();
+    const res = DATA.filter(e => placeOk(e) && !e.rh && (!q || (e.exercise + ' ' + e.muscleGroup + ' ' + e.type).toLowerCase().includes(q)))
+      .sort((a, b) => a.muscleGroup.localeCompare(b.muscleGroup) || TYPE_ORDER[a.type] - TYPE_ORDER[b.type]).slice(0, 80);
+    list.innerHTML = res.map(e => '<button class="pick-item" data-name="' + esc(e.exercise) + '"><b>' + esc(e.exercise) + '</b><small>' + esc(e.muscleGroup) + ' · ' + esc(e.type) + '</small></button>').join('') || '<p class="lede sm">Nothing found.</p>';
+  };
+  fill();
+  inp.addEventListener('input', fill);
+  list.addEventListener('click', ev => {
+    const b = ev.target.closest('.pick-item');
+    if(!b) return;
+    onPick(b.dataset.name);
+    b.classList.add('added');
+    b.querySelector('small').textContent = 'Added';
+  });
+  const close = () => { if(ov.parentNode) document.body.removeChild(ov); render(); };
+  ov.querySelector('.sheet-cancel').addEventListener('click', close);
+  ov.addEventListener('click', ev => { if(ev.target === ov) close(); });
+}
+
+// ---------- backup ----------
+function doBackup(){
+  const payload = {app: 'workout-library', version: 3, exportedAt: new Date().toISOString(), logs: LOGS, logHistory: jget(KEY.lh, {}),
+    schedule: getSched(), history: jget(KEY.hist, {}), programmeOverlay: (function(){ try { return JSON.parse(localStorage.getItem(KEY.overlay)); } catch(e){ return null; } })()};
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'workout-library-backup-' + todayStr() + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  jset(KEY.backup, new Date().toISOString()); jset(KEY.dirty, 0);
+  render(); flash('Saved ' + Object.keys(LOGS).length + ' logged exercises');
+}
+function doRestore(file){
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const imp = JSON.parse(r.result);
+      if(typeof imp !== 'object' || imp === null) throw new Error('bad');
+      let n = 0;
+      if(imp.version >= 2 && imp.logs){
+        Object.assign(LOGS, imp.logs); n = Object.keys(imp.logs).length;
+        if(imp.logHistory){ const cur = jget(KEY.lh, {}); Object.keys(imp.logHistory).forEach(k => { const have = new Set((cur[k] || []).map(x => x.d + '|' + x.w + '|' + x.r)); cur[k] = (cur[k] || []).concat(imp.logHistory[k].filter(x => !have.has(x.d + '|' + x.w + '|' + x.r))); }); jset(KEY.lh, cur); }
+        else { const cur = jget(KEY.lh, {}); Object.keys(imp.logs).forEach(k => { if(!cur[k] || !cur[k].length) cur[k] = [{d: imp.logs[k].date || todayStr(), w: imp.logs[k].weight, r: imp.logs[k].reps}]; }); jset(KEY.lh, cur); }
+        if(imp.schedule && imp.schedule.sessions) jset(KEY.sched, imp.schedule);
+        if(imp.history) jset(KEY.hist, Object.assign(jget(KEY.hist, {}), imp.history));
+        if(imp.programmeOverlay) { try { localStorage.setItem(KEY.overlay, JSON.stringify(imp.programmeOverlay)); } catch(e){} }
+      } else { Object.assign(LOGS, imp); n = Object.keys(imp).length; }
+      jset(KEY.logs, LOGS); jset(KEY.backup, new Date().toISOString()); jset(KEY.dirty, 0);
+      render(); flash('Restored ' + n + ' logged exercise' + (n === 1 ? '' : 's') + (imp.schedule ? ' and your schedule' : ''));
+    } catch(err){ flash('That file did not look like a backup'); }
+  };
+  r.readAsText(file);
+}
+const restoreInput = document.getElementById('restoreFile');
+restoreInput.addEventListener('change', () => { if(restoreInput.files[0]) doRestore(restoreInput.files[0]); restoreInput.value = ''; });
+
+// ---------- events ----------
+document.getElementById('tabbar').addEventListener('click', ev => { const b = ev.target.closest('button[data-tab]'); if(b) go(b.dataset.tab); });
+document.getElementById('ctxChip').addEventListener('click', () => go('more'));
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-act]');
+  if(!t || ev.target.closest('.rest-pill')) return;
+  const act = t.dataset.act, name = t.dataset.name;
+  const sc = getSched();
+  switch(act){
+    case 'goto': go(t.dataset.tab); break;
+    case 'toggle': { const c = t.closest('.card'); const k = c.dataset.key; if(S.open.has(k)) S.open.delete(k); else S.open.add(k); c.classList.toggle('expanded'); t.querySelector('.toggle-label').textContent = (c.classList.contains('expanded') ? 'Hide' : 'Show') + ' cues & details'; break; }
+    case 'log': {
+      const row = t.closest('.log-row'), w = row.querySelector('.log-weight'), r = row.querySelector('.log-reps');
+      const wv = parseFloat(w.value), rv = parseInt(r.value, 10);
+      if(!(wv >= 0) || !(rv > 0) || isNaN(wv) || isNaN(rv)){ t.textContent = 'Check'; setTimeout(() => { t.textContent = 'Log'; }, 1200); break; }
+      setLast(name, wv, rv);
+      row.querySelector('.log-last').outerHTML = '<span class="log-last">Last: <b>' + wv + ' kg</b> × <b>' + rv + '</b></span>';
+      w.value = ''; r.value = ''; t.classList.add('saved'); t.textContent = 'Saved';
+      { const e2 = EX[name], hh = nextHint(e2, null); let hd = row.querySelector('.next-hint'); if(hh){ if(!hd){ hd = document.createElement('div'); hd.className = 'next-hint'; row.appendChild(hd); } hd.innerHTML = hh; } }
+      setTimeout(() => { t.classList.remove('saved'); t.textContent = 'Log'; }, 1200);
+      break;
+    }
+    case 'done': case 'mdone': {
+      const st = dayState(); const arr = act === 'done' ? st.done : st.mobDone;
+      const i = arr.indexOf(name); if(i >= 0) arr.splice(i, 1); else arr.push(name);
+      if(!st.key){ const s = resolveSession(st); if(s) st.key = s.key; }
+      saveDay(st); render(); break;
+    }
+    case 'finish': { const st = dayState(); const s = resolveSession(st); st.finished = true; if(!st.key && s) st.key = s.key; saveDay(st);
+      const h = jget(KEY.hist, {}); h[todayStr()] = {session: s ? s.title : '', done: st.done.length, total: s ? s.items.length : 0}; jset(KEY.hist, h); markDirty(); render(); window.scrollTo(0, 0); break; }
+    case 'unfinish': { const st = dayState(); st.finished = false; saveDay(st); render(); break; }
+    case 'mob-info': { const e = EX[name]; if(e){ const k = 'lib|' + name; S.lib.q = name; S.open.add(k); go('library'); } break; }
+    case 'sess-pick': {
+      const opts = [];
+      if(sc) sc.sessions.forEach((s, i) => opts.push({label: s.name, value: 's' + i}));
+      opts.push({label: 'Daily mobility only', value: 'm'});
+      const qk = jget(KEY.quick, null); if(qk && qk.date === todayStr()) opts.push({label: 'My quick workout', value: 'q'});
+      showSheet('Start which session?', opts, v => { const st = dayState(); st.key = v; st.done = []; st.mobDone = []; st.finished = false; saveDay(st); render(); window.scrollTo(0, 0); });
+      break;
+    }
+    case 'lib-mode': S.lib.mode = t.dataset.mode; S.lib.group = null; render(); break;
+    case 'lib-open': S.lib.group = t.dataset.group; render(); window.scrollTo(0, 0); break;
+    case 'lib-back': S.lib.group = null; render(); break;
+    case 'add-to': {
+      if(!sc){ showSheet('No schedule yet', [{label: 'Set up my week', value: 'go'}], () => go('schedule')); break; }
+      showSheet('Add to which session?', sc.sessions.map((s, i) => ({label: s.name, value: i})), i => {
+        const c = getSched(); c.sessions[i].items.push({n: name}); saveSched(c); t.textContent = 'Added to ' + c.sessions[i].name;
+      });
+      break;
+    }
+    case 'setup-tpl': { S.setup.tpl = t.dataset.id; const tp = TEMPLATES.find(x => x.id === t.dataset.id); S.setup.days = tp.weekdays.slice(); render(); break; }
+    case 'setup-day': { const w = +t.dataset.w, d = S.setup.days, i = d.indexOf(w); if(i >= 0) d.splice(i, 1); else d.push(w); render(); break; }
+    case 'setup-create': createSched(S.setup.tpl, S.setup.days); S.edit = null; render(); window.scrollTo(0, 0); break;
+    case 'reset-sched': showSheet('Change template? Your current week will be replaced.', [{label: 'Yes, pick a new template', value: 1}], () => { localStorage.removeItem(KEY.sched); S.setup = {tpl: null, days: []}; S.edit = null; render(); }); break;
+    case 'mob-toggle': { const c = getSched(); const w = +t.dataset.w; c.days[w].mob = !c.days[w].mob; saveSched(c); render(); break; }
+    case 'day-tap': {
+      const w = +t.dataset.w; const opts = sc.sessions.map((s, i) => ({label: s.name, value: i})); opts.push({label: 'Rest day', value: -1});
+      showSheet(WEEKDAYS_LONG[w] + ': which session?', opts, v => { const c = getSched(); c.days[w].s = v < 0 ? null : v; saveSched(c); render(); });
+      break;
+    }
+    case 'edit-open': S.edit = +t.dataset.i; render(); window.scrollTo(0, 0); break;
+    case 'edit-back': S.edit = null; render(); break;
+    case 'edit-up': case 'edit-down': {
+      const c = getSched(), a = c.sessions[S.edit].items, i = +t.dataset.i, j = act === 'edit-up' ? i - 1 : i + 1;
+      if(j >= 0 && j < a.length){ [a[i], a[j]] = [a[j], a[i]]; saveSched(c); render(); } break;
+    }
+    case 'edit-main': { const c = getSched(), a = c.sessions[S.edit].items; a[+t.dataset.i] = Object.assign({}, asItem(a[+t.dataset.i]), {m: asItem(a[+t.dataset.i]).m ? 0 : 1}); saveSched(c); render(); break; }
+    case 'rot-swap': { const c = getSched(), it = asItem(c.sessions[+t.dataset.si].items[+t.dataset.ii]); c.sessions[+t.dataset.si].items[+t.dataset.ii] = Object.assign({}, it, {n: t.dataset.to, sr: undefined, r: undefined}); saveSched(c); render(); break; }
+    case 'rot-done': { const c = getSched(); c.rot = weekInfo(c).cycle; saveSched(c); render(); break; }
+    case 'edit-del': { const c = getSched(); c.sessions[S.edit].items.splice(+t.dataset.i, 1); saveSched(c); render(); break; }
+    case 'edit-add': showPicker(n => { const c = getSched(); c.sessions[S.edit].items.push({n}); saveSched(c); }); break;
+    case 'start-session': { const st = {date: todayStr(), key: 's' + t.dataset.i, done: [], mobDone: [], finished: false}; saveDay(st); S.edit = null; go('today'); break; }
+    case 'qb-focus': S.qb.focus = t.dataset.k; S.qb.items = null; render(); break;
+    case 'qb-min': S.qb.minutes = +t.dataset.m; S.qb.items = null; render(); break;
+    case 'qb-build': S.qb.items = qbBuild(S.qb.focus, S.qb.minutes); render(); break;
+    case 'qb-del': S.qb.items.splice(+t.dataset.i, 1); render(); break;
+    case 'qb-start': { jset(KEY.quick, {date: todayStr(), items: S.qb.items}); saveDay({date: todayStr(), key: 'q', done: [], mobDone: [], finished: false}); go('today'); break; }
+    case 'qb-save': { const c = getSched(); c.sessions.push({name: FOCUS[S.qb.focus].label + ' ' + S.qb.minutes + ' min', items: S.qb.items.slice()}); saveSched(c); go('schedule'); break; }
+    case 'prog-open': S.more = 'progress'; render(); window.scrollTo(0, 0); break;
+    case 'prog-back': S.more = null; render(); break;
+    case 'prog-toggle': { const k = 'prog|' + name; if(S.open.has(k)) S.open.delete(k); else S.open.add(k); render(); break; }
+    case 'goal': S.goal = t.dataset.id; sset(KEY.goal, S.goal); S.qb.items = null; render(); break;
+    case 'place': S.place = t.dataset.id; sset(KEY.place, S.place); S.qb.items = null; render(); break;
+    case 'backup': doBackup(); break;
+    case 'restore': restoreInput.click(); break;
+    case 'guide': guideOpen(); break;
+  }
+});
+document.addEventListener('input', ev => {
+  if(ev.target.id === 'libSearch'){ S.lib.q = ev.target.value; document.getElementById('libBody').innerHTML = libBody(); }
+  if(ev.target.id === 'sessName'){ const c = getSched(); if(c && S.edit !== null){ c.sessions[S.edit].name = ev.target.value.slice(0, 30) || 'Session'; jset(KEY.sched, c); } }
+});
+
+// ---------- start ----------
+(function init(){
+  const bar = document.getElementById('tabbar');
+  bar.innerHTML = TABS.map(t => '<button type="button" data-tab="' + t[0] + '"><span class="ti">' + ICON[t[0] === 'build' ? 'build' : t[0]] + '</span><span class="tl">' + t[1] + '</span></button>').join('');
+  // first run: no schedule yet and nothing logged, land on Schedule
+  if(!getSched() && !localStorage.getItem(KEY.tab)) S.tab = 'schedule';
+  render();
 })();
 
 </script>

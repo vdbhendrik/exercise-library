@@ -1,7 +1,7 @@
-// Service worker for the Workout Library. Version: 5291f14a
+// Service worker for the Workout Library. Version: 53637739
 // Cache-first for the app files (so it opens instantly and offline), with every
 // release stored as one complete set so index.html and data.js can never mix.
-const VER = '5291f14a';
+const VER = '53637739';
 const CACHE = 'workout-lib-' + VER;
 const FONTS = 'wl-fonts';
 const CORE = [
